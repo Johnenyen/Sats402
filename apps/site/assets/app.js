@@ -155,14 +155,19 @@
       { cls: 'ok',  text: '\u2713 committed \u00b7 2404dcce\u2026f4ea5 \u00b7 epoch 1256791' },
       { cls: 'req', text: '\u2190 200 OK \u00b7 PAYMENT-RESPONSE \u00b7 answer delivered, grounded in the paid fact' }
     ];
-    var ROUNDTRIP = 'p50 round-trip: 5,476 ms \u00b7 20/20 settled';
+    var ROUNDTRIP = 'p50 round-trip: 5,476 ms \u00b7 20/20 settled \u00b7 buyer spent 171 sats in the run';
     var replayTimer = null;
+    var lineHTML = function (text) {
+      return text
+        .replace(/([0-9a-f]{6,}\u2026[0-9a-f]{4,})/g, '<span class="dim">$1</span>')
+        .replace(/(epoch \d+)/g, '<span class="dim">$1</span>');
+    };
     var renderLines = function (lines) {
       traceEl.innerHTML = '';
       lines.forEach(function (line) {
         var div = document.createElement('div');
         div.className = 'line ' + line.cls;
-        div.textContent = line.text;
+        div.innerHTML = lineHTML(line.text);
         traceEl.appendChild(div);
       });
     };
@@ -182,7 +187,7 @@
         if (i < TRACE.length) {
           var div = document.createElement('div');
           div.className = 'line ' + TRACE[i].cls;
-          div.textContent = TRACE[i].text;
+          div.innerHTML = lineHTML(TRACE[i].text);
           traceEl.appendChild(div);
           i++;
           replayTimer = setTimeout(step, 420);

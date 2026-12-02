@@ -143,24 +143,30 @@
     <div class="console">
       <div class="console-head">
         <span class="console-title">Payment console &middot; <span class="rec">recorded run</span> &middot; Oct 16, 2026 &middot; tachi-signet-1</span>
-        <span class="console-badge">committed &middot; epoch 1256790</span>
+        <span class="console-tag">2 receipts &middot; committed</span>
       </div>
       <div class="console-body">
         <div class="console-trace" id="consoleTrace"></div>
-        <div class="console-receipt">
-          <b>50 sats</b> &middot; buy the answer<br />
-          <a href="/verify?tx=ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">ec663777&hellip;ecd920a</a> &middot; epoch 1256790<br />
-          <b>5 sats</b> &middot; buy the fact<br />
-          <a href="/verify?tx=2404dcce82c9299ecbacae9919c359c3cf1147979263d8f9045d280e295f4ea5">2404dcce&hellip;f4ea5</a> &middot; epoch 1256791<br />
-          <span id="consoleRoundTrip">p50 round-trip: 5,476 ms &middot; 20/20 settled</span><br />
-          buyer spent 171 sats in the run
+        <div class="console-receipts">
+          <div class="receipt">
+            <div class="receipt-top"><b>50 sats &middot; buy the answer</b><span class="receipt-badge">Committed</span></div>
+            <div class="receipt-meta"><a href="/verify?tx=ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">ec663777&hellip;ecd920a</a> &middot; epoch 1256790</div>
+          </div>
+          <div class="receipt">
+            <div class="receipt-top"><b>5 sats &middot; buy the fact</b><span class="receipt-badge">Committed</span></div>
+            <div class="receipt-meta"><a href="/verify?tx=2404dcce82c9299ecbacae9919c359c3cf1147979263d8f9045d280e295f4ea5">2404dcce&hellip;f4ea5</a> &middot; epoch 1256791</div>
+          </div>
         </div>
+        <div class="console-stats"><span id="consoleRoundTrip">p50 round-trip: 5,476 ms &middot; 20/20 settled &middot; buyer spent 171 sats in the run</span></div>
       </div>
       <div class="console-actions">
         <button type="button" class="console-pay" id="consolePay">Replay the payment &middot; 50 sats</button>
         <button type="button" class="console-reset" id="consoleReset">Reset</button>
       </div>
-      <p class="console-note">This console <b>replays the recorded run</b> (run-evidence.json). No sats move here, and nothing in this page is a live settlement. The live product makes the real settlement &mdash; run it on <a href="#services">services</a>. Recorded failures in the same run: a 49-sat payment against the 50-sat challenge was rejected (<code>402 invalid_payment_requirements</code>, no second charge); a call over the session budget was refused locally, before any transaction existed.</p>
+      <div class="console-note">
+        <p>This console <b>replays the recorded run</b> (run-evidence.json). No sats move here, and nothing in this page is a live settlement. The live product makes the real settlement &mdash; run it on <a href="#services">services</a>.</p>
+        <p>Recorded failures in the same run: a 49-sat payment against the 50-sat challenge was rejected (<code>402 invalid_payment_requirements</code>, no second charge); a call over the session budget was refused locally, before any transaction existed.</p>
+      </div>
     </div>
   </section>
 
