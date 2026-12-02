@@ -104,7 +104,6 @@ nav.site-nav + .btn{margin-left:0;}
   margin:0;font-size:68px;font-weight:800;letter-spacing:-0.03em;line-height:1.02;text-wrap:balance;
 }
 .hero h1 .accent{color:var(--accent);}
-.hero h1 .h1-line{display:block;}
 .hero .lede{
   margin:26px auto 0;max-width:640px;font-size:18px;line-height:1.6;color:var(--ink-2);text-wrap:balance;
 }
