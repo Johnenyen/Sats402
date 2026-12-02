@@ -68,14 +68,14 @@
         <a class="btn btn-accent" href="#services">Run a real payment &rarr;</a>
         <a class="btn btn-ghost" href="#proofs">Verify a settlement</a>
       </div>
-      <p class="hero-note">LIVE ON TACHI-SIGNET-1 &middot; 20/20 SETTLED &middot; 5,492 MS P50</p>
+      <p class="hero-note">LIVE ON TACHI-SIGNET-1 &middot; 20/20 SETTLED &middot; 5,476 MS P50</p>
     </div>
   </div>
 
   <!-- Marquee -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marqueeTrack">
-      <span>402 PAYMENT-REQUIRED</span><span>TACHI_TX</span><span>20/20 SETTLED</span><span>5,492 MS P50</span><span>50 SATS</span><span>NO ACCOUNTS</span><span>NO API KEYS</span><span>OP_FREEDOM ROUND 1 WINNER</span>
+      <span>402 PAYMENT-REQUIRED</span><span>TACHI_TX</span><span>20/20 SETTLED</span><span>5,476 MS P50</span><span>50 SATS</span><span>NO ACCOUNTS</span><span>NO API KEYS</span><span>OP_FREEDOM ROUND 1 WINNER</span>
     </div>
   </div>
 
@@ -102,7 +102,7 @@
       <a class="proof-card" href="#proofs">
         <span class="letter">S</span><span class="arrow" aria-hidden="true">&#8599;</span>
         <h3>Settlement committed on-chain</h3>
-        <p>5,492 ms finality. Daemon-returned and re-fetchable by anyone.</p>
+        <p>5,476 ms p50 round-trip. Daemon-returned and re-fetchable by anyone.</p>
       </a>
       <a class="proof-card" href="#services">
         <span class="letter wide">402</span><span class="arrow" aria-hidden="true">&#8599;</span>
@@ -122,8 +122,8 @@
         <p>Settled on-chain, re-fetchable by anyone.</p>
       </div>
       <div class="number-cell">
-        <div class="fig">5,492 <em>ms</em></div>
-        <p>p50 round-trip across 20 consecutive calls on Tachi consensus.</p>
+        <div class="fig">5,476 <em>ms</em></div>
+        <p>p50 round-trip across 20 consecutive calls on tachi-signet-1.</p>
       </div>
       <div class="number-cell">
         <div class="fig">50 <em>sats</em></div>
@@ -131,7 +131,7 @@
       </div>
       <div class="number-cell">
         <div class="fig">171 <em>sats</em></div>
-        <p>Spent in the recorded run, including the 5-sat fact.</p>
+        <p>Buyer spend in the recorded run. 50 for the answer, 100 across the 20-call burst, 1 sat per settlement.</p>
       </div>
     </div>
   </section>
@@ -152,7 +152,7 @@
           <a href="/verify?tx=ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">ec663777&hellip;ecd920a</a> &middot; epoch 1256790<br />
           <b>5 sats</b> &middot; buy the fact<br />
           <a href="/verify?tx=2404dcce82c9299ecbacae9919c359c3cf1147979263d8f9045d280e295f4ea5">2404dcce&hellip;f4ea5</a> &middot; epoch 1256791<br />
-          <span id="consoleFinality">finality: 5,492 ms &middot; 20/20 settled</span><br />
+          <span id="consoleRoundTrip">p50 round-trip: 5,476 ms &middot; 20/20 settled</span><br />
           buyer spent 171 sats in the run
         </div>
       </div>
@@ -264,12 +264,12 @@
         <div class="feed-letter" aria-hidden="true">2</div>
         <div class="feed-body">
           <h3>20/20 settled</h3>
-          <p>Burst of 20 consecutive calls, all settled on-chain. Round-trip 5,492 ms p50, re-fetchable by anyone.</p>
+          <p>Burst of 20 consecutive calls, all settled on-chain. Round-trip 5,476 ms p50, re-fetchable by anyone.</p>
         </div>
         <div class="feed-meta">
           <span class="badge info">Verified</span>
           <span class="ref">burst &middot; 20 calls</span>
-          <span class="time">p50 5,492 ms</span>
+          <span class="time">p50 5,476 ms</span>
         </div>
       </article>
       <article class="feed-card brackets">
@@ -324,7 +324,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">How does a payment work?<span class="plus" aria-hidden="true">+</span></button>
-        <div class="faq-a">Four steps. The agent asks for a resource. The service answers <code>402</code> with a challenge: price in sats, payee key, network, validity window. The agent signs and broadcasts its own <code>tachi_tx</code> for exactly the price. It retries with the settlement proof, the service re-fetches the transaction from the daemon, sees committed funds, and serves the resource with a <code>PAYMENT-RESPONSE</code> receipt.</div>
+        <div class="faq-a">Three requests. The agent asks for a resource. The service answers <code>402</code> with a challenge: price in sats, payee key, network, validity window. The agent signs and broadcasts its own <code>tachi_tx</code> for exactly the price. It retries with the settlement proof, the service re-fetches the transaction from the daemon, sees committed funds, and serves the resource with a <code>PAYMENT-RESPONSE</code> receipt.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">How much does a call cost?<span class="plus" aria-hidden="true">+</span></button>
@@ -363,8 +363,8 @@
         <li><a href="/services">Try it</a></li>
         <li><a href="/verify">Verify</a></li>
         <li><a href="https://github.com/Johnenyen/Sats402" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://sats402.vercel.app/services.json" target="_blank" rel="noopener">services.json</a></li>
-        <li><a href="https://sats402.vercel.app/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1</a></li>
+        <li><a href="/services.json" target="_blank" rel="noopener">services.json</a></li>
+        <li><a href="/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1</a></li>
       </ul>
     </div>
     <div class="footer-bottom">

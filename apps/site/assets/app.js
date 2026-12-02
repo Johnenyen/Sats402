@@ -142,20 +142,20 @@
   /* ---------- Payment console (home): replays the recorded run ---------- */
   var traceEl = $('#consoleTrace');
   if (traceEl) {
-    var finalityEl = $('#consoleFinality');
+    var roundTripEl = $('#consoleRoundTrip');
     var payBtn = $('#consolePay');
     var resetBtn = $('#consoleReset');
     var TRACE = [
       { cls: 'cmd', text: '$ agent \u2192 POST /api/services/inference' },
       { cls: 'req', text: '\u2190 402 PAYMENT-REQUIRED \u00b7 50 sats \u00b7 payee 6267b312\u2026a7702338f' },
-      { cls: 'ok',  text: '\u2713 policy: per-call cap 60 \u00b7 session budget 400 \u00b7 payee allowlisted' },
+      { cls: 'ok',  text: '\u2713 policy: per-call cap 50 \u00b7 session budget 500 \u00b7 payee allowlisted' },
       { cls: 'req', text: '\u2192 tachi_tx broadcast \u00b7 50 sats \u2192 inference service' },
       { cls: 'ok',  text: '\u2713 committed \u00b7 ec663777\u2026ecd920a \u00b7 epoch 1256790' },
       { cls: 'req', text: '\u2192 inference service buys the fact \u00b7 5 sats' },
       { cls: 'ok',  text: '\u2713 committed \u00b7 2404dcce\u2026f4ea5 \u00b7 epoch 1256791' },
       { cls: 'req', text: '\u2190 200 OK \u00b7 PAYMENT-RESPONSE \u00b7 answer delivered, grounded in the paid fact' }
     ];
-    var FINALITY = 'finality: 5,492 ms \u00b7 20/20 settled';
+    var ROUNDTRIP = 'p50 round-trip: 5,476 ms \u00b7 20/20 settled';
     var replayTimer = null;
     var renderLines = function (lines) {
       traceEl.innerHTML = '';
@@ -169,13 +169,13 @@
     var fillConsole = function () {
       if (replayTimer) { clearTimeout(replayTimer); replayTimer = null; }
       renderLines(TRACE);
-      if (finalityEl) finalityEl.textContent = FINALITY;
+      if (roundTripEl) roundTripEl.textContent = ROUNDTRIP;
       if (payBtn) { payBtn.textContent = 'Replay the payment \u00b7 50 sats'; payBtn.classList.remove('paid'); }
     };
     var replay = function () {
       if (replayTimer) { clearTimeout(replayTimer); }
       renderLines([]);
-      if (finalityEl) finalityEl.textContent = 'finality: \u2014';
+      if (roundTripEl) roundTripEl.textContent = 'p50 round-trip: \u2014';
       if (payBtn) { payBtn.textContent = 'Replaying\u2026'; payBtn.classList.remove('paid'); }
       var i = 0;
       (function step() {
@@ -187,7 +187,7 @@
           i++;
           replayTimer = setTimeout(step, 420);
         } else {
-          if (finalityEl) finalityEl.textContent = FINALITY;
+          if (roundTripEl) roundTripEl.textContent = ROUNDTRIP;
           if (payBtn) { payBtn.textContent = 'Paid \u00b7 50 sats'; payBtn.classList.add('paid'); }
           replayTimer = null;
         }
@@ -239,7 +239,7 @@
     { title: 'Tachi network state', kind: 'Service \u00b7 5 sats / call', target: '/services#network' },
     { title: 'Grounded AI completion', kind: 'Service \u00b7 50 sats / call', target: '/services#inference' },
     { title: 'Run a real payment', kind: 'Demo', target: '/services#run-demo' },
-    { title: 'The recorded run', kind: 'Evidence \u00b7 20 / 20 \u00b7 5,492 ms p50', target: '/services#run' },
+    { title: 'The recorded run', kind: 'Evidence \u00b7 20 / 20 \u00b7 5,476 ms p50', target: '/services#run' },
     { title: 'The flow \u2014 ask, 402, pay, prove', kind: 'Docs', target: '/docs' },
     { title: 'Wire format', kind: 'Docs \u00b7 three x402 v2 headers', target: '/docs' },
     { title: 'Payment scheme \u2014 exact on Tachi', kind: 'Docs \u00b7 sat strings, exact match', target: '/docs' },

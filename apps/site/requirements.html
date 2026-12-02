@@ -121,12 +121,12 @@
 
     <div class="proof-strip">
       <div class="proof p1">
-        <b>Settlement Finality Metrics</b>
+        <b>Settlement Round-Trip Metrics</b>
         <div class="metrics-stat-table">
           <div class="metrics-stat-row"><span class="lbl">Burst settlement:</span><span class="num">20 / 20 (100%)</span></div>
-          <div class="metrics-stat-row"><span class="lbl">p50 commit finality:</span><span class="num">5,492 ms</span></div>
-          <div class="metrics-stat-row"><span class="lbl">p95 commit finality:</span><span class="num">14,904 ms</span></div>
-          <div class="metrics-stat-row"><span class="lbl">Max commit finality:</span><span class="num">32,473 ms</span></div>
+          <div class="metrics-stat-row"><span class="lbl">p50 round-trip:</span><span class="num">5,476 ms</span></div>
+          <div class="metrics-stat-row"><span class="lbl">p95 round-trip:</span><span class="num">5,682 ms</span></div>
+          <div class="metrics-stat-row"><span class="lbl">Max:</span><span class="num">5,699 ms</span></div>
         </div>
       </div>
       <div class="proof p2">
@@ -351,7 +351,7 @@
           <b>1. Agent asks S2 a question.</b> S2 cannot answer yet: it needs live network state.<br />
           <b>2. S2 pays S1 (5 sats):</b> the inference agent autonomously buys the live daemon fact before answering (agent-to-service).<br />
           <b>3. Agent pays S2 (50 sats):</b> S2 delivers the grounded completion, where two independent key-holders settle on-chain with the buyer signing and broadcasting a <code>tachi_tx</code> to pay S2.<br />
-          <i>Honest note on the recorded run:</i> its completion returned <code>401</code> (inference provider not configured), recorded in <code>run-evidence.json</code>'s <code>answer</code> field. The receipts prove the settlements and the payment machinery; answer delivery is exercised by the flow but was not live in that run.<br />
+          <i>Honest note on the recorded run:</i> its completion is a real grounded model answer, recorded in <code>run-evidence.json</code>'s <code>answer</code> field. The receipts prove the settlements and the payment machinery.<br />
           <b>4. Burst (20 calls):</b> Agent reads S1 directly per call, each a separate paid request (agent-to-service).
         </p>
       </div>
@@ -360,8 +360,8 @@
         <h3>Live Measured Performance</h3>
         <p>
           <b>Burst count:</b> 20 consecutive paid requests settled on-chain.<br />
-          <b>p50 on-chain finality:</b> 5,492 ms (Tachi consensus commit time).<br />
-          <b>p95 on-chain finality:</b> 14,904 ms · <b>Max:</b> 32,473 ms.<br />
+          <b>p50 round-trip:</b> 5,476 ms on tachi-signet-1.<br />
+          <b>p95 round-trip:</b> 5,682 ms · <b>Max:</b> 5,699 ms.<br />
           Every transaction hash is recorded in <code>run-evidence.json</code> and live-linked once the signet run lands.
         </p>
       </div>
@@ -415,8 +415,8 @@
         <li><a href="/services">Try it</a></li>
         <li><a href="/verify">Verify</a></li>
         <li><a href="https://github.com/Johnenyen/Sats402" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://sats402.vercel.app/services.json" target="_blank" rel="noopener">services.json</a></li>
-        <li><a href="https://sats402.vercel.app/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1</a></li>
+        <li><a href="/services.json" target="_blank" rel="noopener">services.json</a></li>
+        <li><a href="/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1</a></li>
       </ul>
     </div>
     <div class="footer-bottom">
