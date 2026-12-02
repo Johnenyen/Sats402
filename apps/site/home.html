@@ -40,80 +40,75 @@
 <div class="wrap">
 
   <div class="frame hero">
-    <div class="hero-grid">
-      <div class="hero-text">
-        <span class="eyebrow"><span class="dot"></span> Tachi hackathon · Bounty #6 · OP_FREEDOM Round 1 winner</span>
-        <h1>Agents pay per call.<br /><span class="grad">In native sats.</span></h1>
-        <p class="hero-tagline">No accounts. No API keys. No custodian.</p>
-        <p class="lede">
-          Sats402 is the SDK and protocol for x402 pay-per-request payments in
-          native sats on Tachi. Agents pay per call for live data and
-          inference. An agent pays for each call by signing its own
-          transaction; the service verifies by reading the chain.
-        </p>
-        <div class="cta">
-          <a class="btn btn-gradient" href="/services">Run a real payment →</a>
-          <a class="btn btn-ghost" href="/verify">Verify a settlement</a>
-        </div>
-        <p class="hero-note">Settlement is committed on-chain in about 5.5s (Tachi consensus finality). The HTTP round-trip is what the agent sees.</p>
-        <span class="hand-note">every receipt re-fetchable ↓</span>
-      </div>
-
-      <div class="hero-aside">
-        <div class="receipt-card">
-          <div class="receipt-header">
-            <span class="tag">Live Receipt · Tachi Settlement</span>
-            <span class="badge b-ok">committed</span>
-          </div>
-          <div class="receipt-amount-row">
-            <div class="receipt-amount-val">50 <span>sats</span></div>
-            <span class="pill lav">agent-to-agent</span>
-          </div>
-          <div class="receipt-fields">
-            <div class="receipt-field">
-              <span class="lbl">Tx ID</span>
-              <span class="val"><a href="/verify?tx=ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">ec6637778dba…ecd920a</a></span>
-              <button type="button" class="copy-btn" data-copy="ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">copy</button>
-            </div>
-            <div class="receipt-field">
-              <span class="lbl">Epoch</span>
-              <span class="val">1256790</span>
-            </div>
-            <div class="receipt-field">
-              <span class="lbl">Network</span>
-              <span class="val">tachi-signet-1</span>
-            </div>
-            <div class="receipt-field">
-              <span class="lbl">Scheme</span>
-              <span class="val">exact · tachi_tx</span>
-            </div>
-            <div class="receipt-field receipt-field-latency">
-              <span class="lbl">Latency</span>
-              <span class="val val-stack">
-                <span>on-chain commit</span>
-                <span class="val-sub">5,492 ms finality</span>
-              </span>
-            </div>
-          </div>
-          <div class="receipt-foot">
-            <span>Daemon-returned · re-fetchable</span>
-            <a href="/verify?tx=ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">Verify tx →</a>
-          </div>
-        </div>
-      </div>
+    <span class="eyebrow"><span class="dot"></span> Tachi hackathon · Bounty #6 · OP_FREEDOM Round 1 winner</span>
+    <h1><span class="h1-line">Agents pay per call.</span><span class="h1-line grad">In native sats.</span></h1>
+    <p class="hero-tagline">No accounts. No API keys. No custodian.</p>
+    <p class="lede">
+      Sats402 is the SDK and protocol for x402 pay-per-request payments in
+      native sats on Tachi. Agents pay per call for live data and
+      inference. An agent pays for each call by signing its own
+      transaction; the service verifies by reading the chain.
+    </p>
+    <div class="cta">
+      <a class="btn btn-gradient" href="/services">Run a real payment →</a>
+      <a class="btn btn-ghost" href="/verify">Verify a settlement</a>
     </div>
+    <p class="hero-note">Settlement is committed on-chain in about 5.5s (Tachi consensus finality). The HTTP round-trip is what the agent sees.</p>
+    <span class="hand-note">every receipt re-fetchable ↓</span>
     <div class="halftone" aria-hidden="true"></div>
+  </div>
 
-    <div class="hero-stat-row">
-      <div class="hero-stat-figure-col">
-        <div class="hero-stat-figure">20/20</div>
-        <div class="hero-stat-lbl">Settled on-chain</div>
+  <div class="frame receipt-frame">
+    <div class="receipt-banner">
+      <div class="rb-top">
+        <span class="tag">Live Receipt · Tachi Settlement</span>
+        <span class="badge b-ok">committed</span>
       </div>
-      <div class="hero-stat-desc">
-        <b>Request round-trip (what the agent sees):</b> the service serves only after the payment is committed on-chain, so the round-trip is the settlement time: <b>5,492 ms p50</b> across 20 consecutive calls on Tachi consensus. Re-fetchable by anyone.
+      <div class="rb-main">
+        <div class="rb-amount">
+          <div class="receipt-amount-val">50 <span>sats</span></div>
+          <span class="pill lav">agent-to-agent</span>
+        </div>
+        <div class="rb-fields">
+          <div class="rb-field">
+            <span class="lbl">Tx ID</span>
+            <span class="rb-tx"><span class="val"><a href="/verify?tx=ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">ec6637778dba…ecd920a</a></span>
+            <button type="button" class="copy-btn" data-copy="ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">copy</button></span>
+          </div>
+          <div class="rb-field">
+            <span class="lbl">Epoch</span>
+            <span class="val">1256790</span>
+          </div>
+          <div class="rb-field">
+            <span class="lbl">Network</span>
+            <span class="val">tachi-signet-1</span>
+          </div>
+          <div class="rb-field">
+            <span class="lbl">Scheme</span>
+            <span class="val">exact · tachi_tx</span>
+          </div>
+          <div class="rb-field">
+            <span class="lbl">Latency</span>
+            <span class="val">5,492 ms finality</span>
+          </div>
+        </div>
+      </div>
+      <div class="rb-foot">
+        <span>Daemon-returned · re-fetchable</span>
+        <a href="/verify?tx=ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">Verify tx →</a>
       </div>
     </div>
+  </div>
 
+  <div class="frame stat-frame">
+    <div class="stat-strip">
+      <div class="stat"><div class="stat-num">20/20</div><div class="stat-lbl">settled on-chain</div></div>
+      <div class="stat"><div class="stat-num">5,492 ms</div><div class="stat-lbl">p50 round-trip</div></div>
+      <div class="stat"><div class="stat-num">171 sats</div><div class="stat-lbl">spent in the run</div></div>
+    </div>
+  </div>
+
+  <div class="frame">
     <div class="proof-strip">
       <div class="proof p1"><b>Three requests</b><code>402 PAYMENT-REQUIRED</code> → agent signs its own <code>tachi_tx</code> → <code>200</code> with the data and a <code>PAYMENT-RESPONSE</code> receipt.</div>
       <div class="proof p2"><b>Verifiable</b>Every receipt is a transaction ID anyone can re-fetch from the daemon.</div>

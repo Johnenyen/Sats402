@@ -202,14 +202,19 @@
     ];
     var timers = [];
     function clearTimers() { timers.forEach(clearTimeout); timers = []; }
-    function resetConsole() {
-      clearTimers();
-      trace.innerHTML = '<div class="console-line on"><span class="dim">Recorded run &middot; Oct 16, 2026 &middot; tachi-signet-1</span></div>' +
-        '<div class="console-line on"><span class="dim">Press "Replay the payment" to walk the run.</span></div>';
-      if (finalityEl) finalityEl.textContent = 'finality: —';
-      if (payBtn) { payBtn.disabled = false; payBtn.classList.remove('paid'); payBtn.textContent = 'Replay the payment · 50 sats'; }
-      if (resetBtn) resetBtn.style.display = 'none';
+    function renderTrace() {
+      trace.innerHTML = lines.map(function (ln) {
+        return '<div class="console-line on">' + ln.h + '</div>';
+      }).join('');
     }
+    function showCompleted() {
+      clearTimers();
+      renderTrace();
+      if (finalityEl) finalityEl.textContent = 'finality: 5,492 ms · 20/20 settled';
+      if (payBtn) { payBtn.disabled = false; payBtn.classList.remove('paid'); payBtn.textContent = 'Replay the payment · 50 sats'; }
+      if (resetBtn) resetBtn.style.display = '';
+    }
+    function resetConsole() { showCompleted(); }
     if (payBtn) {
       payBtn.addEventListener('click', function () {
         clearTimers();

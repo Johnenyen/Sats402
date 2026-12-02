@@ -101,7 +101,7 @@ img, svg { max-width: 100%; }
 .menu-btn { display: none; }
 
 /* ---------- Layout ---------- */
-.wrap { width: auto; max-width: 1180px; margin: 0 auto; padding: 0 24px 40px; }
+.wrap { width: auto; max-width: 72rem; margin: 0 auto; padding: 0 24px 40px; }
 .frame {
   background: transparent; border: 0; box-shadow: none;
   padding: 0; margin: 96px 0 0;
@@ -275,83 +275,73 @@ textarea.field { width: 100%; min-height: 130px; resize: vertical; }
 .p2 { background: var(--lav-bg); color: var(--lav-ink); }
 .p3 { background: var(--blue-bg); color: var(--blue-ink); }
 
-/* ---------- Hero grid & live receipt card ---------- */
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 48px;
-  align-items: center;
-}
+/* ---------- Centred hero (v2) ---------- */
+.hero { position: relative; text-align: center; }
+.frame.hero h1 { font-size: 78.4px; line-height: 76.8px; letter-spacing: -3.14px; margin: 20px 0 18px; }
+.hero h1 .h1-line { display: block; }
 .hero-tagline {
   font-size: 20px; font-weight: 700; color: var(--ink);
   letter-spacing: -0.02em; margin: -4px 0 18px;
 }
-.hero-note { font-size: 13px; color: var(--muted); margin: 16px 0 0; max-width: 46rem; }
-.hero-stat-row {
-  display: flex; align-items: center; gap: 20px;
-  margin-top: 40px; padding: 20px 4px 0;
-  border-top: 1px solid var(--line);
-}
-.hero-stat-figure-col { display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; }
-.hero-stat-figure {
-  font-size: 56px; font-weight: 500; color: var(--ink);
-  letter-spacing: -0.03em; white-space: nowrap; line-height: 1;
-}
-.hero-stat-lbl {
-  font-size: 11px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.08em; color: var(--muted); margin-top: 6px; white-space: nowrap;
-}
-.hero-stat-desc { font-size: 13.5px; color: var(--muted); line-height: 1.55; max-width: 46rem; }
-.hero-stat-desc b { color: var(--ink); }
+.hero .lede { margin-left: auto; margin-right: auto; }
+.hero .cta { justify-content: center; }
+.hero-note { font-size: 13px; color: var(--muted); margin: 16px auto 0; max-width: 46rem; }
+.hero .hand-note { margin-top: 14px; }
 
-.receipt-card {
+/* ---------- Receipt banner (v2): wide, under the hero ---------- */
+.receipt-banner {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 24px 26px;
+  padding: 22px 28px;
   box-shadow: 0 12px 34px rgba(10, 10, 10, 0.05);
 }
-.receipt-header {
+.rb-top {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding-bottom: 14px; border-bottom: 1px dashed var(--line-strong); margin-bottom: 16px;
 }
-.receipt-header .tag {
+.rb-top .tag {
   font-size: 11px; font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.06em; color: var(--muted);
 }
-.receipt-amount-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.rb-main { display: flex; align-items: center; gap: 32px; }
+.rb-amount { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; flex: 0 0 auto; }
 .receipt-amount-val { font-size: 34px; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
 .receipt-amount-val span { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 4px; }
-.receipt-fields {
-  display: grid; gap: 9px; font-size: 13px;
-  border-bottom: 1px dashed var(--line-strong); padding-bottom: 16px; margin-bottom: 14px;
+.rb-fields { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-left: auto; }
+.rb-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.rb-field .lbl { color: var(--muted); font-weight: 600; font-size: 12px; }
+.rb-field .val {
+  font-family: var(--font-mono); font-size: 12.5px; color: var(--ink);
+  white-space: nowrap;
 }
-.receipt-field { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.receipt-field .lbl { color: var(--muted); font-weight: 600; }
-.receipt-field .val {
-  font-family: var(--font-mono); font-size: 12px; color: var(--ink);
-  text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.receipt-field .val a { color: var(--ink); text-decoration: none; }
-.receipt-field .val a:hover { text-decoration: underline; }
-.receipt-field-latency { align-items: flex-start; }
-.receipt-field .val-stack {
-  display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
-  line-height: 1.35; white-space: nowrap;
-}
-.receipt-field .val-stack .val-sub { color: var(--muted); font-size: 11.5px; }
-.receipt-foot {
+.rb-field .val a { color: var(--ink); text-decoration: none; }
+.rb-field .val a:hover { text-decoration: underline; }
+.rb-tx { display: flex; align-items: center; gap: 8px; }
+.rb-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  font-size: 12px; color: var(--muted); margin-top: 4px;
+  font-size: 12px; color: var(--muted);
+  border-top: 1px dashed var(--line-strong); padding-top: 14px; margin-top: 16px;
 }
-.receipt-foot a { color: var(--ink); font-weight: 700; text-decoration: none; }
-.receipt-foot a:hover { text-decoration: underline; }
+.rb-foot a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.rb-foot a:hover { text-decoration: underline; }
 .copy-btn {
   background: var(--white); border: 1px solid var(--line-strong); border-radius: 999px;
   padding: 4px 10px; font-size: 11px; font-weight: 700; color: var(--muted);
   cursor: pointer; font-family: inherit; flex: 0 0 auto;
 }
 .copy-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+/* ---------- Stat strip (v2): three big centred numbers ---------- */
+.stat-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+.stat-num {
+  font-size: 56px; font-weight: 500; color: var(--ink);
+  letter-spacing: -0.03em; white-space: nowrap; line-height: 1;
+}
+.stat-lbl {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--muted); margin-top: 8px;
+}
 
 /* Grid children must be allowed to shrink below their longest word. */
 .grid > *, .g3 > *, .g2 > *, .proof-strip > *, .service-grid > *,
@@ -688,10 +678,9 @@ td code {
 /* ---------- Responsive ---------- */
 @media (min-width: 861px) and (max-width: 1080px) {
   h1 { font-size: 62px; line-height: 62px; letter-spacing: -0.03em; }
-  .hero-grid { gap: 32px; }
 }
 @media (max-width: 860px) {
-  .g3, .g2, .proof-strip, .hero-grid, .hero-stat-row, .stat-row, .demo-grid-2x2, .demo-trust-badges,
+  .g3, .g2, .proof-strip, .stat-strip, .stat-row, .demo-grid-2x2, .demo-trust-badges,
   .demo-mini-steps, .sample-grid, .price-hero-grid, .service-grid, .console-body {
     grid-template-columns: 1fr;
   }
@@ -701,7 +690,10 @@ td code {
   h2 { font-size: 30px; }
   .frame { margin-top: 72px; }
   .frame:first-child { margin-top: 44px; }
-  .hero-stat-figure { font-size: 44px; }
+  .frame.hero h1 { font-size: 34px; line-height: 36px; letter-spacing: -0.03em; }
+  .stat-num { font-size: 44px; }
+  .rb-main { flex-direction: column; align-items: stretch; gap: 18px; }
+  .rb-fields { margin-left: 0; flex-direction: column; gap: 12px; }
   .signoff .signoff-text { font-size: 40px; }
   .signoff { padding: 40px 26px 36px; }
   .serve-row { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
