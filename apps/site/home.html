@@ -8,7 +8,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/style.css" />
 <meta property="og:title" content="Sats402 — pay-per-request in native sats" />
 <meta property="og:description" content="SDK and protocol for x402 pay-per-request payments in native sats on Tachi. No accounts, no API keys, no custodian." />
@@ -19,6 +20,7 @@
 <meta name="twitter:title" content="Sats402 — pay-per-request in native sats" />
 <meta name="twitter:description" content="SDK and protocol for x402 payments in native sats on Tachi." />
 <meta name="twitter:image" content="https://sats402.vercel.app/og.svg" />
+<noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>
 </head>
 <body>
 
@@ -32,28 +34,33 @@
     <a href="/docs">Docs</a>
     <a class="nav-gh" href="https://github.com/Johnenyen/Sats402" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
+  <div class="nav-tools">
+    <button class="icon-btn" type="button" data-open-search aria-label="Search" title="Search (Ctrl-K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch to dark mode"><svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="icon-btn menu-btn" type="button" id="menu-toggle" aria-label="Menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
 </nav>
 
 <div class="wrap">
 
-  <div class="frame">
+  <div class="frame hero">
     <div class="hero-grid">
       <div class="hero-text">
-        <span class="eyebrow"><span class="dot"></span> Tachi hackathon · Bounty #6 · x402 on Bitcoin</span>
-        <h1>Pay-per-request,<br /><span class="grad">in native sats.</span></h1>
+        <span class="eyebrow"><span class="dot"></span> Tachi hackathon · Bounty #6 · OP_FREEDOM Round 1 winner</span>
+        <h1>Agents pay per call.<br /><span class="grad">In native sats.</span></h1>
         <p class="hero-tagline">No accounts. No API keys. No custodian.</p>
         <p class="lede">
-          Sats402 is the SDK and protocol that enables autonomous AI agents to make
-          pay-per-request micropayments using native sats on Tachi. An agent pays
-          for each call by signing its own transaction; the service verifies by
-          reading the chain. Settlement is committed on-chain in about 5.5s (Tachi
-          consensus finality). The HTTP round-trip is what the agent sees.
+          Sats402 is the SDK and protocol for x402 pay-per-request payments in
+          native sats on Tachi. Agents pay per call for live data and
+          inference. An agent pays for each call by signing its own
+          transaction; the service verifies by reading the chain.
         </p>
         <div class="cta">
-          <a class="btn btn-primary" href="/services">Run a real payment →</a>
-          <a class="cta-link" href="/services">Browse services →</a>
-          <a class="cta-link" href="/verify">Verify a settlement →</a>
+          <a class="btn btn-gradient" href="/services">Run a real payment →</a>
+          <a class="btn btn-ghost" href="/verify">Verify a settlement</a>
         </div>
+        <p class="hero-note">Settlement is committed on-chain in about 5.5s (Tachi consensus finality). The HTTP round-trip is what the agent sees.</p>
+        <span class="hand-note">every receipt re-fetchable ↓</span>
       </div>
 
       <div class="hero-aside">
@@ -70,6 +77,7 @@
             <div class="receipt-field">
               <span class="lbl">Tx ID</span>
               <span class="val"><a href="/verify?tx=ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">ec6637778dba…ecd920a</a></span>
+              <button type="button" class="copy-btn" data-copy="ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">copy</button>
             </div>
             <div class="receipt-field">
               <span class="lbl">Epoch</span>
@@ -98,11 +106,12 @@
         </div>
       </div>
     </div>
+    <div class="halftone" aria-hidden="true"></div>
 
     <div class="hero-stat-row">
       <div class="hero-stat-figure-col">
         <div class="hero-stat-figure">20/20</div>
-        <div class="hero-stat-lbl">SETTLED ON-CHAIN</div>
+        <div class="hero-stat-lbl">Settled on-chain</div>
       </div>
       <div class="hero-stat-desc">
         <b>Request round-trip (what the agent sees):</b> the service serves only after the payment is committed on-chain, so the round-trip is the settlement time: <b>5,492 ms p50</b> across 20 consecutive calls on Tachi consensus. Re-fetchable by anyone.
@@ -114,74 +123,208 @@
       <div class="proof p2"><b>Verifiable</b>Every receipt is a transaction ID anyone can re-fetch from the daemon.</div>
       <div class="proof p3"><b>Sovereign</b>The key that owns the sats signs the payment. Verifiers hold no key.</div>
     </div>
+  </div>
 
-    <div class="features">
-      <span class="feature"><span class="k" style="background:var(--accent)"></span> Agent spend policy</span>
-      <span class="feature"><span class="k" style="background:#15803d"></span> Zero-custody paywall</span>
-      <span class="feature"><span class="k" style="background:var(--accent-2)"></span> OpenAPI 3.1 contracts</span>
-      <span class="feature"><span class="k" style="background:#0369a1"></span> Machine-readable catalog</span>
+  <div class="frame reveal" id="pay-console">
+    <span class="eyebrow"><span class="dot"></span> Payment console · recorded run</span>
+    <h2 style="margin-top:16px;">Watch the run<span class="grad">, step by step.</span></h2>
+    <p class="section-sub">The recorded run from Oct 16, 2026, replayed in this console. One question, two settlements: the agent buys the answer for 50 sats, and the inference service buys the fact for 5 sats.</p>
+    <div class="console">
+      <div class="console-head">
+        <span class="console-title">Payment console · <span class="rec">recorded run</span> · Oct 16, 2026 · tachi-signet-1</span>
+        <span class="badge b-ok">committed · epoch 1256790</span>
+      </div>
+      <div class="console-body">
+        <div class="console-trace" id="console-trace"></div>
+        <div class="console-side">
+          <div class="receipt-mini">
+            <b>50 sats</b> · buy the answer<br />
+            <a href="/verify?tx=ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">ec663777…ecd920a</a> · epoch 1256790<br />
+            <b>5 sats</b> · buy the fact<br />
+            <a href="/verify?tx=2404dcce82c9299ecbacae9919c359c3cf1147979263d8f9045d280e295f4ea5">2404dcce…f4ea5</a> · epoch 1256791<br />
+            <span id="console-finality">finality: —</span><br />
+            buyer spent 171 sats in the run
+          </div>
+        </div>
+      </div>
+      <div class="console-actions">
+        <button type="button" class="console-pay" id="console-pay">Replay the payment · 50 sats</button>
+        <button type="button" class="console-reset" id="console-reset" style="display:none">Reset</button>
+      </div>
+      <p class="console-note">This console <b>replays the recorded run</b> (run-evidence.json). No sats move here, and nothing in this page is a live settlement. The live product makes the real settlement — run it on <a href="/services" style="color:#c9c6bd">/services</a>. Recorded failures in the same run: a 49-sat payment against the 50-sat challenge was rejected (<code>402 invalid_payment_requirements</code>, no second charge); a call over the session budget was refused locally, before any transaction existed.</p>
     </div>
   </div>
 
-  <div class="frame">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
+  <div class="frame reveal">
+    <span class="eyebrow"><span class="dot"></span> Live services &amp; demo</span>
+    <h2 style="margin-top:16px;">Four live services, priced in sats, each one runnable.</h2>
+    <p class="section-sub">Data feeds first, then the model. Every endpoint speaks x402: call it, pay the challenge, retry. No accounts, no API keys, no subscriptions.</p>
+    <div class="filter-pills" role="group" aria-label="Filter services">
+      <button type="button" class="filter-pill on" data-filter="all">All 4</button>
+      <button type="button" class="filter-pill" data-filter="data">Data feeds · 5 sats</button>
+      <button type="button" class="filter-pill" data-filter="inference">Inference · 50 sats</button>
+    </div>
+    <div class="service-grid">
+      <div class="service-card" data-category="data">
+        <div class="svc-meta"><span class="pill blue">Market data</span><span class="svc-price">5 sats / call</span></div>
+        <h3>BTC market price feed</h3>
+        <p>Live BTC price in USD with 24h change. Upstream is the CoinGecko public API, read at request time.</p>
+        <div class="svc-endpoint">GET /api/services/price</div>
+        <a class="svc-link" href="/services#price">Run it · 5 sats →</a>
+      </div>
+      <div class="service-card" data-category="data">
+        <div class="svc-meta"><span class="pill lime">Mempool data</span><span class="svc-price">5 sats / call</span></div>
+        <h3>Bitcoin fee estimates</h3>
+        <p>The live next-block fee ladder: fastest, half-hour, hour, economy, minimum. Upstream is the mempool.space public API.</p>
+        <div class="svc-endpoint">GET /api/services/fees</div>
+        <a class="svc-link" href="/services#fees">Run it · 5 sats →</a>
+      </div>
+      <div class="service-card" data-category="data">
+        <div class="svc-meta"><span class="pill blue">Network data</span><span class="svc-price">5 sats / call</span></div>
+        <h3>Tachi network state</h3>
+        <p>Ledger fee, epoch height, network. Read live from the Tachi daemon with no cache.</p>
+        <div class="svc-endpoint">GET /api/services/network</div>
+        <a class="svc-link" href="/services#network">Run it · 5 sats →</a>
+      </div>
+      <div class="service-card" data-category="inference">
+        <div class="svc-meta"><span class="pill lav">Inference</span><span class="svc-price">50 sats / call</span></div>
+        <h3>Grounded AI completion</h3>
+        <p>A model answer grounded in live data the service buys itself first. One request, two purchase types.</p>
+        <div class="svc-endpoint">POST /api/services/inference</div>
+        <a class="svc-link" href="/services#inference">Run it · 50 sats →</a>
+      </div>
+    </div>
+    <p class="hero-note">Machine-readable: <a href="/services.json">services.json</a> lists every service with its price and category · <a href="/openapi.json">OpenAPI 3.1 spec</a> describes the contracts.</p>
+  </div>
+
+  <div class="frame reveal">
+    <div class="how-narrow">
+      <span class="eyebrow"><span class="dot"></span> How it works</span>
+      <h2 style="margin-top:16px;">Three requests. That is the whole protocol.</h2>
+      <div class="steps" style="margin-top:28px;">
+        <div class="step"><div class="n">1</div><p><b>Challenge (402).</b> Service issues price in sats and payee key on first request.</p></div>
+        <div class="step"><div class="n">2</div><p><b>Settlement (tachi_tx).</b> Agent validates policy, signs, and broadcasts native sats transaction.</p></div>
+        <div class="step"><div class="n">3</div><p><b>Delivery (200).</b> Service verifies daemon settlement and delivers response with receipt.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame reveal">
+    <span class="eyebrow"><span class="dot"></span> Built for the agent economy, on Bitcoin</span>
+    <h2 style="margin-top:16px;">Sats402 is the x402 <span class="grad">exact</span> scheme on Tachi.</h2>
+    <p class="section-sub">The wire format the standard defines, settled as a Tachi transaction. The money moves exactly once, and the proof of payment is a transaction id anyone can check.</p>
+    <div class="serve-rows">
+      <div class="serve-row">
+        <div class="serve-who">For agents</div>
+        <div>
+          <h3>A spending policy is part of the SDK</h3>
+          <p>Per-call cap, session budget, payee allowlist. A call that breaks policy is refused locally, before any transaction exists.</p>
+        </div>
+      </div>
+      <div class="serve-row">
+        <div class="serve-who">For services</div>
+        <div>
+          <h3>One middleware, zero custody</h3>
+          <p>Drop the paywall in front of any handler. It issues the challenge and verifies payment by reading the chain. It never holds a key.</p>
+        </div>
+      </div>
+      <div class="serve-row">
+        <div class="serve-who">For everyone</div>
+        <div>
+          <h3>Receipts you can re-fetch</h3>
+          <p>Every settlement is a tx id on Tachi. Check it on the <a href="/verify">verify page</a> or with one command in the CLI (from a checkout until the npm package is published).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame reveal">
+    <div class="verify-black">
+      <span class="eyebrow" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);color:#e8e6df;"><span class="dot"></span> Verify</span>
+      <h2 style="margin-top:16px;">Check the receipt yourself.</h2>
+      <p class="section-sub">The recorded run's answer, as it stands. The live daemon lookup is one click away.</p>
+      <div class="vtx">ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a</div>
+      <p class="vanswer"><b>committed</b> · found on tachi-signet-1 · 50 sats · epoch 1256790</p>
+      <p class="vnote">This is the answer from the recorded run. For a live daemon lookup of any tx id, use the verify page.</p>
+      <div class="cta" style="margin-top:20px;">
+        <a class="btn btn-ghost" href="/verify?tx=ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">Verify live →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame reveal">
+    <div class="how-narrow" style="text-align:center;">
+      <span class="eyebrow"><span class="dot"></span> Questions</span>
+      <h2 style="margin-top:16px;">Asked, and answered from the record.</h2>
+    </div>
+    <div class="faq" style="margin-top:28px;">
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">What is Sats402?<span class="plus">+</span></button>
+        <div class="faq-a">The SDK and protocol for x402 pay-per-request payments in native sats on Tachi. Agents pay per call for live data and inference: no accounts, no API keys, no custodian. Settlement is a <code>tachi_tx</code> the agent signs itself, verified by reading the chain.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">How does a payment work?<span class="plus">+</span></button>
+        <div class="faq-a">Four steps. The agent asks for a resource. The service answers <code>402</code> with a challenge: price in sats, payee key, network, validity window. The agent signs and broadcasts its own <code>tachi_tx</code> for exactly the price. It retries with the settlement proof, the service re-fetches the transaction from the daemon, sees committed funds, and serves the resource with a <code>PAYMENT-RESPONSE</code> receipt.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">How much does a call cost?<span class="plus">+</span></button>
+        <div class="faq-a">The three data feeds cost 5 sats per call: BTC market price, Bitcoin fee estimates, and Tachi network state. The grounded AI completion costs 50 sats per call, and it buys the live fact it needs for 5 sats before answering. Amounts are sat strings, exact match required: no rounding, no fees added, no tolerance.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">How do I verify a settlement?<span class="plus">+</span></button>
+        <div class="faq-a">Three ways, all read-only and none needing keys: paste the tx id on the <a href="/verify">verify page</a>, open <code>GET /receipt/&lt;txid&gt;</code> for JSON, or run <code>node packages/cli/bin/sats402.mjs verify &lt;txid&gt;</code> from a checkout. A settlement record is daemon-returned and re-fetchable by anyone.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">What happens if I pay the wrong amount?<span class="plus">+</span></button>
+        <div class="faq-a">It is rejected and nothing is served. In the recorded run, a signed payment of 49 sats against a 50-sat challenge was refused with <code>402 invalid_payment_requirements</code>, and no second charge happened. A settlement is also never charged twice: a retry with the same proof returns the original response while the server still holds it.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">What does the agent check before paying?<span class="plus">+</span></button>
+        <div class="faq-a">Its spending policy: per-call cap, session budget, payee allowlist. A call that breaks policy is refused locally, before any transaction exists. In the recorded run, a call over the session budget was refused locally and no transaction was made.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-cols">
       <div>
-        <span class="eyebrow" style="margin-bottom:6px;"><span class="dot"></span> Live services &amp; demo</span>
-        <h2 style="margin:0;">Four live services, priced in sats, each one runnable.</h2>
+        <a class="brand" href="/">Sats402<span class="dot-accent">.</span></a>
+        <p>Sats402 — SDK and protocol for x402 pay-per-request payments in native sats on Tachi. Every settlement is a tx id on Tachi: daemon-returned and re-fetchable.</p>
       </div>
-      <a class="btn btn-primary" href="/services">Run a real payment →</a>
-    </div>
-    <div class="demo-mini-steps">
-      <div class="demo-mini-step">
-        <b>1. Challenge (402)</b>
-        Service issues price in sats and payee key on first request.
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/requirements">Requirements</a></li>
+          <li><a href="/services">Try it</a></li>
+          <li><a href="/verify">Verify</a></li>
+          <li><a href="/docs">Docs</a></li>
+        </ul>
       </div>
-      <div class="demo-mini-step">
-        <b>2. Settlement (tachi_tx)</b>
-        Agent validates policy, signs, and broadcasts native sats transaction.
-      </div>
-      <div class="demo-mini-step">
-        <b>3. Delivery (200)</b>
-        Service verifies daemon settlement and delivers response with receipt.
-      </div>
-    </div>
-  </div>
-
-  <div class="frame">
-    <h2>Built for the agent economy, on Bitcoin</h2>
-    <p class="section-sub">
-      Sats402 is the x402 <code>exact</code> scheme on Tachi: the wire format the
-      standard defines, settled as a Tachi transaction. The money moves exactly
-      once, and the proof of payment is a transaction id anyone can check.
-    </p>
-    <div class="grid g3">
-      <div class="card">
-        <span class="tag">For agents</span>
-        <h3>A spending policy is part of the SDK</h3>
-        <p>Per-call cap, session budget, payee allowlist. A call that breaks policy
-        is refused locally, before any transaction exists.</p>
-      </div>
-      <div class="card">
-        <span class="tag">For services</span>
-        <h3>One middleware, zero custody</h3>
-        <p>Drop the paywall in front of any handler. It issues the challenge and
-        verifies payment by reading the chain. It never holds a key.</p>
-      </div>
-      <div class="card">
-        <span class="tag">For everyone</span>
-        <h3>Receipts you can re-fetch</h3>
-        <p>Every settlement is a tx id on Tachi. Check it on the
-        <a href="/verify">verify page</a> or with one command in the CLI
-        (from a checkout until the npm package is published).</p>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://github.com/Johnenyen/Sats402" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="/services.json">services.json</a></li>
+          <li><a href="/openapi.json">OpenAPI 3.1</a></li>
+          <li><a href="/run-evidence.json">Recorded run</a></li>
+        </ul>
       </div>
     </div>
-  </div>
-
-  <p class="foot">
-    Sats402 — SDK and protocol for x402 pay-per-request payments in native sats on Tachi.<br />
-    Every settlement is a tx id on Tachi: daemon-returned and re-fetchable.
-  </p>
+    <div class="signoff">
+      <p class="signoff-text">Pay per call.<br /><span class="grad">Settle in sats.</span></p>
+      <p class="signoff-sub">OP_FREEDOM Round 1 winner · Bounty #6 · Tachi hackathon</p>
+    </div>
+  </footer>
 </div>
 
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-box">
+    <input id="search-input" type="text" placeholder="Search pages, services, docs…" autocomplete="off" />
+    <div class="search-results" id="search-results"></div>
+    <div class="search-foot">↑↓ to move · Enter to open · Esc to close</div>
+  </div>
+</div>
+<script src="/assets/app.js"></script>
 </body>
 </html>
