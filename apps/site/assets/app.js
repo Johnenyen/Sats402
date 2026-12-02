@@ -1,43 +1,65 @@
 /* Sats402 — presentation-only script.
-   Theme, search, reveals, FAQ, copy buttons, service filters, mobile menu,
-   and the home payment console, which replays the recorded run.
-   No dependencies. Touches no product behaviour. */
+   Marquee, header shrink, theme, search, reveals, FAQ, copy buttons,
+   service filters, mobile menu, and the home payment console, which
+   replays the recorded run. No dependencies. Touches no product behaviour. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* ---------- Marquee: duplicate items for a seamless loop ---------- */
+  var track = $('#marqueeTrack');
+  if (track) { track.innerHTML += track.innerHTML; }
+
+  /* ---------- Header pill shrinks on scroll ---------- */
+  var wrap = $('#headerWrap');
+  if (wrap) {
+    var onScroll = function () {
+      if (window.scrollY > 50) { wrap.classList.add('scrolled'); }
+      else { wrap.classList.remove('scrolled'); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   /* ---------- Theme (dark mode, persisted) ---------- */
   var root = document.documentElement;
-  var themeBtn = $('#theme-toggle');
-  function setTheme(t) {
-    if (t === 'dark') { root.setAttribute('data-theme', 'dark'); }
-    else { root.removeAttribute('data-theme'); }
-    try { localStorage.setItem('sats402-theme', t); } catch (e) {}
+  var themeBtn = $('#themeBtn');
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    var dark = theme === 'dark';
     if (themeBtn) {
-      themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
       var moon = themeBtn.querySelector('.ic-moon');
       var sun = themeBtn.querySelector('.ic-sun');
-      if (moon) moon.style.display = t === 'dark' ? 'none' : '';
-      if (sun) sun.style.display = t === 'dark' ? '' : 'none';
+      if (moon) moon.style.display = dark ? 'none' : 'block';
+      if (sun) sun.style.display = dark ? 'block' : 'none';
+      themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     }
   }
   var savedTheme = null;
   try { savedTheme = localStorage.getItem('sats402-theme'); } catch (e) {}
-  setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+  applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
-      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('sats402-theme', next); } catch (e) {}
+      applyTheme(next);
     });
   }
 
   /* ---------- Mobile menu ---------- */
-  var menuBtn = $('#menu-toggle');
-  var nav = $('.nav');
-  if (menuBtn && nav) {
+  var menuBtn = $('#menuBtn');
+  var mobileMenu = $('#mobileMenu');
+  if (menuBtn && mobileMenu) {
     menuBtn.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
+      var open = mobileMenu.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    $$('a', mobileMenu).forEach(function (a) {
+      a.addEventListener('click', function () {
+        mobileMenu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
     });
   }
 
@@ -69,19 +91,42 @@
     });
   });
 
-  /* ---------- FAQ accordion ---------- */
-  $$('.faq-item').forEach(function (item) {
+  /* ---------- FAQ accordion, one open at a time ---------- */
+  var faqItems = $$('.faq-item');
+  function openFaq(index) {
+    faqItems.forEach(function (other, i) {
+      var open = i === index;
+      other.classList.toggle('open', open);
+      var q = $('.faq-q', other);
+      if (q) q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  faqItems.forEach(function (item, i) {
     var q = $('.faq-q', item);
     if (!q) return;
     q.addEventListener('click', function () {
       var wasOpen = item.classList.contains('open');
-      $$('.faq-item.open').forEach(function (o) { o.classList.remove('open'); });
-      if (!wasOpen) item.classList.add('open');
-      q.setAttribute('aria-expanded', wasOpen ? 'false' : 'true');
+      faqItems.forEach(function (other) {
+        other.classList.remove('open');
+        var oq = $('.faq-q', other);
+        if (oq) oq.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        q.setAttribute('aria-expanded', 'true');
+      }
     });
   });
+  /* Open a specific FAQ when search on another page asked for it. */
+  try {
+    var pendingFaq = sessionStorage.getItem('sats402-open-faq');
+    if (pendingFaq !== null && faqItems.length) {
+      sessionStorage.removeItem('sats402-open-faq');
+      openFaq(parseInt(pendingFaq, 10) || 0);
+    }
+  } catch (e) {}
 
-  /* ---------- Service filters (home) ---------- */
+  /* ---------- Service filters ---------- */
   $$('.filter-pill').forEach(function (pill) {
     pill.addEventListener('click', function () {
       $$('.filter-pill').forEach(function (p) { p.classList.remove('on'); });
@@ -94,150 +139,230 @@
     });
   });
 
+  /* ---------- Payment console (home): replays the recorded run ---------- */
+  var traceEl = $('#consoleTrace');
+  if (traceEl) {
+    var finalityEl = $('#consoleFinality');
+    var payBtn = $('#consolePay');
+    var resetBtn = $('#consoleReset');
+    var TRACE = [
+      { cls: 'cmd', text: '$ agent \u2192 POST /api/services/inference' },
+      { cls: 'req', text: '\u2190 402 PAYMENT-REQUIRED \u00b7 50 sats \u00b7 payee 6267b312\u2026a7702338f' },
+      { cls: 'ok',  text: '\u2713 policy: per-call cap 60 \u00b7 session budget 400 \u00b7 payee allowlisted' },
+      { cls: 'req', text: '\u2192 tachi_tx broadcast \u00b7 50 sats \u2192 inference service' },
+      { cls: 'ok',  text: '\u2713 committed \u00b7 ec663777\u2026ecd920a \u00b7 epoch 1256790' },
+      { cls: 'req', text: '\u2192 inference service buys the fact \u00b7 5 sats' },
+      { cls: 'ok',  text: '\u2713 committed \u00b7 2404dcce\u2026f4ea5 \u00b7 epoch 1256791' },
+      { cls: 'req', text: '\u2190 200 OK \u00b7 PAYMENT-RESPONSE \u00b7 answer delivered, grounded in the paid fact' }
+    ];
+    var FINALITY = 'finality: 5,492 ms \u00b7 20/20 settled';
+    var replayTimer = null;
+    var renderLines = function (lines) {
+      traceEl.innerHTML = '';
+      lines.forEach(function (line) {
+        var div = document.createElement('div');
+        div.className = 'line ' + line.cls;
+        div.textContent = line.text;
+        traceEl.appendChild(div);
+      });
+    };
+    var fillConsole = function () {
+      if (replayTimer) { clearTimeout(replayTimer); replayTimer = null; }
+      renderLines(TRACE);
+      if (finalityEl) finalityEl.textContent = FINALITY;
+      if (payBtn) { payBtn.textContent = 'Replay the payment \u00b7 50 sats'; payBtn.classList.remove('paid'); }
+    };
+    var replay = function () {
+      if (replayTimer) { clearTimeout(replayTimer); }
+      renderLines([]);
+      if (finalityEl) finalityEl.textContent = 'finality: \u2014';
+      if (payBtn) { payBtn.textContent = 'Replaying\u2026'; payBtn.classList.remove('paid'); }
+      var i = 0;
+      (function step() {
+        if (i < TRACE.length) {
+          var div = document.createElement('div');
+          div.className = 'line ' + TRACE[i].cls;
+          div.textContent = TRACE[i].text;
+          traceEl.appendChild(div);
+          i++;
+          replayTimer = setTimeout(step, 420);
+        } else {
+          if (finalityEl) finalityEl.textContent = FINALITY;
+          if (payBtn) { payBtn.textContent = 'Paid \u00b7 50 sats'; payBtn.classList.add('paid'); }
+          replayTimer = null;
+        }
+      })();
+    };
+    if (payBtn) payBtn.addEventListener('click', replay);
+    if (resetBtn) resetBtn.addEventListener('click', fillConsole);
+    fillConsole();
+  }
+
   /* ---------- Search (Ctrl-K) ---------- */
-  var INDEX = [
-    { t: 'Home', k: 'page', u: '/', m: 'pay per call' },
-    { t: 'Requirements', k: 'page', u: '/requirements', m: 'Bounty #6 · 4 / 4 met' },
-    { t: 'Try it — live services', k: 'page', u: '/services', m: 'run a real payment' },
-    { t: 'Verify a settlement', k: 'page', u: '/verify', m: 'read-only daemon lookup' },
-    { t: 'Docs — how Sats402 works', k: 'page', u: '/docs', m: 'protocol, end to end' },
-    { t: 'BTC market price feed', k: 'service', u: '/services#price', m: '5 sats / call' },
-    { t: 'Bitcoin fee estimates', k: 'service', u: '/services#fees', m: '5 sats / call' },
-    { t: 'Tachi network state', k: 'service', u: '/services#network', m: '5 sats / call' },
-    { t: 'Grounded AI completion', k: 'service', u: '/services#inference', m: '50 sats / call' },
-    { t: 'Run a real payment', k: 'demo', u: '/services#run-demo', m: 'one real settlement' },
-    { t: 'The recorded run', k: 'evidence', u: '/services#run', m: '20 / 20 · 5,492 ms p50' },
-    { t: 'The flow — ask, 402, pay, prove', k: 'docs', u: '/docs', m: 'four steps' },
-    { t: 'Wire format', k: 'docs', u: '/docs', m: 'three x402 v2 headers' },
-    { t: 'Payment scheme — exact on Tachi', k: 'docs', u: '/docs', m: 'sat strings, exact match' },
-    { t: 'Settlement', k: 'docs', u: '/docs', m: 'client signs tachi_tx' },
-    { t: 'Replay protection', k: 'docs', u: '/docs', m: 'consumed once' },
-    { t: 'Verifying a settlement', k: 'docs', u: '/docs', m: 'web, CLI, library' },
-    { t: 'Errors', k: 'docs', u: '/docs', m: '402 and 500 codes' },
-    { t: 'Quickstart', k: 'docs', u: '/docs', m: 'paywall and agent code' },
-    { t: 'SDK for agent payments', k: 'requirement', u: '/requirements#req-1', m: 'agent-to-agent and agent-to-service' },
-    { t: 'Standard x402 protocol support', k: 'requirement', u: '/requirements#req-2', m: 'exact scheme, OpenAPI 3.1' },
-    { t: 'Native sats settlement on Tachi', k: 'requirement', u: '/requirements#req-3', m: 'tachi_tx, keyless verify' },
-    { t: 'Example application', k: 'requirement', u: '/requirements#req-4', m: 'cold-start demo, 20-call burst' },
-    { t: 'Verify a full payment payload', k: 'verify', u: '/verify', m: 'signature and settlement checks' },
-    { t: 'From the command line', k: 'verify', u: '/verify', m: 'sats402 verify <txid>' }
+  var HOME_INDEX = [
+    { title: 'What it does', kind: 'Section', target: '#what' },
+    { title: 'The numbers so far', kind: 'Section', target: '#numbers' },
+    { title: 'Watch the run', kind: 'Section', target: '#run' },
+    { title: 'Live services', kind: 'Section', target: '#services' },
+    { title: 'Example proofs', kind: 'Section', target: '#proofs' },
+    { title: 'For builders', kind: 'Section', target: '#builders' },
+    { title: 'FAQ', kind: 'Section', target: '#faq' },
+    { title: 'BTC market price feed \u00b7 5 sats', kind: 'Service \u00b7 GET /api/services/price', target: '#services' },
+    { title: 'Bitcoin fee estimates \u00b7 5 sats', kind: 'Service \u00b7 GET /api/services/fees', target: '#services' },
+    { title: 'Tachi network state \u00b7 5 sats', kind: 'Service \u00b7 GET /api/services/network', target: '#services' },
+    { title: 'Grounded AI completion \u00b7 50 sats', kind: 'Service \u00b7 POST /api/services/inference', target: '#services' },
+    { title: 'What is Sats402?', kind: 'Question', target: '#faq', faq: 0 },
+    { title: 'How does a payment work?', kind: 'Question', target: '#faq', faq: 1 },
+    { title: 'How much does a call cost?', kind: 'Question', target: '#faq', faq: 2 },
+    { title: 'How do I verify a settlement?', kind: 'Question', target: '#faq', faq: 3 },
+    { title: 'What happens if I pay the wrong amount?', kind: 'Question', target: '#faq', faq: 4 },
+    { title: 'What does the agent check before paying?', kind: 'Question', target: '#faq', faq: 5 },
+    { title: 'Spend policy in the SDK', kind: 'What it does \u00b7 S', target: '#what' },
+    { title: 'Agent signs its own transaction', kind: 'What it does \u00b7 A', target: '#what' },
+    { title: 'Three requests, that\u2019s the protocol', kind: 'What it does \u00b7 T', target: '#what' },
+    { title: 'Settlement committed on-chain', kind: 'What it does \u00b7 S', target: '#what' },
+    { title: '402 pay-per-request', kind: 'What it does \u00b7 402', target: '#what' },
+    { title: '50 sats \u00b7 buy the answer', kind: 'Proof \u00b7 epoch 1256790', target: '#proofs' },
+    { title: '5 sats \u00b7 buy the fact', kind: 'Proof \u00b7 epoch 1256791', target: '#proofs' },
+    { title: '20/20 settled', kind: 'Proof \u00b7 burst', target: '#proofs' },
+    { title: 'Run a real payment', kind: 'Action', target: '#services' },
+    { title: 'Verify a settlement', kind: 'Action', target: '#proofs' }
   ];
-  var overlay = $('#search-overlay');
-  var input = $('#search-input');
-  var results = $('#search-results');
-  var sel = -1;
-  function closeSearch() {
+  var PAGE_INDEX = [
+    { title: 'Home', kind: 'Page', target: '/' },
+    { title: 'Requirements', kind: 'Page \u00b7 Bounty #6', target: '/requirements' },
+    { title: 'Try it \u2014 live services', kind: 'Page \u00b7 run a real payment', target: '/services' },
+    { title: 'Verify a settlement', kind: 'Page \u00b7 read-only daemon lookup', target: '/verify' },
+    { title: 'Docs \u2014 how Sats402 works', kind: 'Page \u00b7 protocol, end to end', target: '/docs' },
+    { title: 'BTC market price feed', kind: 'Service \u00b7 5 sats / call', target: '/services#price' },
+    { title: 'Bitcoin fee estimates', kind: 'Service \u00b7 5 sats / call', target: '/services#fees' },
+    { title: 'Tachi network state', kind: 'Service \u00b7 5 sats / call', target: '/services#network' },
+    { title: 'Grounded AI completion', kind: 'Service \u00b7 50 sats / call', target: '/services#inference' },
+    { title: 'Run a real payment', kind: 'Demo', target: '/services#run-demo' },
+    { title: 'The recorded run', kind: 'Evidence \u00b7 20 / 20 \u00b7 5,492 ms p50', target: '/services#run' },
+    { title: 'The flow \u2014 ask, 402, pay, prove', kind: 'Docs', target: '/docs' },
+    { title: 'Wire format', kind: 'Docs \u00b7 three x402 v2 headers', target: '/docs' },
+    { title: 'Payment scheme \u2014 exact on Tachi', kind: 'Docs \u00b7 sat strings, exact match', target: '/docs' },
+    { title: 'Settlement', kind: 'Docs \u00b7 client signs tachi_tx', target: '/docs' },
+    { title: 'Replay protection', kind: 'Docs \u00b7 consumed once', target: '/docs' },
+    { title: 'Verifying a settlement', kind: 'Docs \u00b7 web, CLI, library', target: '/docs' },
+    { title: 'Errors', kind: 'Docs \u00b7 402 and 500 codes', target: '/docs' },
+    { title: 'Quickstart', kind: 'Docs \u00b7 paywall and agent code', target: '/docs' },
+    { title: 'SDK for agent payments', kind: 'Requirement \u00b7 agent-to-agent and agent-to-service', target: '/requirements#req-1' },
+    { title: 'Standard x402 protocol support', kind: 'Requirement \u00b7 exact scheme, OpenAPI 3.1', target: '/requirements#req-2' },
+    { title: 'Native sats settlement on Tachi', kind: 'Requirement \u00b7 tachi_tx, keyless verify', target: '/requirements#req-3' },
+    { title: 'Example application', kind: 'Requirement \u00b7 cold-start demo, 20-call burst', target: '/requirements#req-4' },
+    { title: 'Verify a full payment payload', kind: 'Verify \u00b7 signature and settlement checks', target: '/verify' },
+    { title: 'From the command line', kind: 'Verify \u00b7 sats402 verify <txid>', target: '/verify' }
+  ];
+  var onHome = !!document.querySelector('#what');
+  var INDEX = onHome ? HOME_INDEX.concat(PAGE_INDEX) : PAGE_INDEX;
+  var overlay = $('#searchOverlay');
+  var input = $('#searchInput');
+  var resultsEl = $('#searchResults');
+  var activeIndex = -1;
+  var currentResults = [];
+  var closeSearch = function () {
     if (overlay) overlay.classList.remove('open');
-    sel = -1;
-  }
-  function openSearch() {
-    if (!overlay) return;
-    overlay.classList.add('open');
-    if (input) { input.value = ''; renderSearch(''); input.focus(); }
-  }
-  function renderSearch(q) {
-    if (!results) return;
-    var query = (q || '').trim().toLowerCase();
-    var hits = INDEX.filter(function (it) {
-      return !query || (it.t + ' ' + it.k + ' ' + it.m).toLowerCase().indexOf(query) !== -1;
-    }).slice(0, 8);
-    sel = -1;
-    if (!hits.length) {
-      results.innerHTML = '<div class="search-empty">Nothing on the site matches that.</div>';
+    if (input) input.value = '';
+    activeIndex = -1;
+  };
+  var goTo = function (entry) {
+    closeSearch();
+    if (typeof entry.faq === 'number') {
+      if (faqItems.length) {
+        openFaq(entry.faq);
+        var faqEl = document.querySelector(entry.target);
+        if (faqEl) faqEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      try { sessionStorage.setItem('sats402-open-faq', String(entry.faq)); } catch (e) {}
+      window.location.href = '/#faq';
       return;
     }
-    results.innerHTML = hits.map(function (it, i) {
-      return '<button type="button" class="search-hit" data-i="' + i + '" data-u="' + it.u + '">' +
-        '<span class="kind">' + it.k + '</span><span>' + it.t + '</span>' +
-        '<span class="meta">' + it.m + '</span></button>';
-    }).join('');
-    $$('.search-hit', results).forEach(function (b) {
-      b.addEventListener('click', function () { window.location.href = b.getAttribute('data-u'); });
+    var target = entry.target;
+    if (target.charAt(0) === '#') {
+      var el = document.querySelector(target);
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      window.location.href = '/' + target;
+      return;
+    }
+    window.location.href = target;
+  };
+  var markActive = function () {
+    if (!resultsEl) return;
+    $$('.search-result', resultsEl).forEach(function (r, i) {
+      r.classList.toggle('active', i === activeIndex);
     });
-  }
-  function moveSel(d) {
-    var items = $$('.search-hit', results);
-    if (!items.length) return;
-    sel = (sel + d + items.length) % items.length;
-    items.forEach(function (b, i) { b.classList.toggle('sel', i === sel); });
-    if (items[sel]) items[sel].scrollIntoView({ block: 'nearest' });
-  }
-  if (overlay && input && results) {
-    input.addEventListener('input', function () { renderSearch(input.value); });
+  };
+  var renderResults = function (q) {
+    if (!resultsEl) return;
+    var query = (q || '').trim().toLowerCase();
+    currentResults = query ? INDEX.filter(function (e) {
+      return (e.title + ' ' + e.kind).toLowerCase().indexOf(query) !== -1;
+    }) : INDEX.slice(0, 8);
+    activeIndex = currentResults.length ? 0 : -1;
+    resultsEl.innerHTML = '';
+    if (!currentResults.length) {
+      var empty = document.createElement('div');
+      empty.className = 'search-empty';
+      empty.textContent = 'Nothing matches "' + q + '".';
+      resultsEl.appendChild(empty);
+      return;
+    }
+    currentResults.forEach(function (entry, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'search-result' + (i === activeIndex ? ' active' : '');
+      var t = document.createElement('span');
+      t.textContent = entry.title;
+      var k = document.createElement('span');
+      k.className = 'kind';
+      k.textContent = entry.kind;
+      btn.appendChild(t);
+      btn.appendChild(k);
+      btn.addEventListener('click', function () { goTo(entry); });
+      btn.addEventListener('mousemove', function () {
+        activeIndex = i;
+        markActive();
+      });
+      resultsEl.appendChild(btn);
+    });
+  };
+  var openSearch = function () {
+    if (!overlay) return;
+    overlay.classList.add('open');
+    renderResults('');
+    if (input) input.focus();
+  };
+  var searchBtn = $('#searchBtn');
+  if (searchBtn) searchBtn.addEventListener('click', openSearch);
+  if (overlay) overlay.addEventListener('click', function (e) { if (e.target === overlay) closeSearch(); });
+  if (input) {
+    input.addEventListener('input', function () { renderResults(input.value); });
     input.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowDown') { e.preventDefault(); moveSel(1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); moveSel(-1); }
-      else if (e.key === 'Enter') {
-        var items = $$('.search-hit', results);
-        var target = sel >= 0 ? items[sel] : items[0];
-        if (target) window.location.href = target.getAttribute('data-u');
+      if (e.key === 'ArrowDown' && currentResults.length) {
+        e.preventDefault();
+        activeIndex = (activeIndex + 1) % currentResults.length;
+        markActive();
+      } else if (e.key === 'ArrowUp' && currentResults.length) {
+        e.preventDefault();
+        activeIndex = (activeIndex - 1 + currentResults.length) % currentResults.length;
+        markActive();
+      } else if (e.key === 'Enter' && activeIndex >= 0 && currentResults[activeIndex]) {
+        e.preventDefault();
+        goTo(currentResults[activeIndex]);
+      } else if (e.key === 'Escape') {
+        closeSearch();
       }
     });
-    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeSearch(); });
   }
-  $$('[data-open-search]').forEach(function (b) {
-    b.addEventListener('click', openSearch);
-  });
   document.addEventListener('keydown', function (e) {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
-    else if (e.key === 'Escape') { closeSearch(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (overlay && overlay.classList.contains('open')) { closeSearch(); } else { openSearch(); }
+    } else if (e.key === 'Escape' && overlay && overlay.classList.contains('open')) {
+      closeSearch();
+    }
   });
-
-  /* ---------- Payment console (home): replays the recorded run ---------- */
-  var consoleEl = $('#pay-console');
-  if (consoleEl) {
-    var payBtn = $('#console-pay');
-    var resetBtn = $('#console-reset');
-    var trace = $('#console-trace');
-    var finalityEl = $('#console-finality');
-    var lines = [
-      { h: '<span class="dim">$ agent &rarr; POST /api/services/inference</span>' },
-      { h: '&larr; <span class="amt">402 PAYMENT-REQUIRED</span> &middot; 50 sats &middot; payee 6267b312&hellip;a7702338f' },
-      { h: '<span class="ok">&#10003; policy:</span> per-call cap 60 &middot; session budget 400 &middot; payee allowlisted' },
-      { h: '&rarr; <span class="amt">tachi_tx</span> broadcast &middot; 50 sats &rarr; inference service' },
-      { h: '<span class="ok">&#10003; committed</span> &middot; ec663777&hellip;ecd920a &middot; epoch 1256790' },
-      { h: '&rarr; inference service buys the fact &middot; 5 sats' },
-      { h: '<span class="ok">&#10003; committed</span> &middot; 2404dcce&hellip;f4ea5 &middot; epoch 1256791' },
-      { h: '&larr; <span class="ok">200 OK &middot; PAYMENT-RESPONSE</span> &middot; answer delivered, grounded in the paid fact' }
-    ];
-    var timers = [];
-    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
-    function renderTrace() {
-      trace.innerHTML = lines.map(function (ln) {
-        return '<div class="console-line on">' + ln.h + '</div>';
-      }).join('');
-    }
-    function showCompleted() {
-      clearTimers();
-      renderTrace();
-      if (finalityEl) finalityEl.textContent = 'finality: 5,492 ms · 20/20 settled';
-      if (payBtn) { payBtn.disabled = false; payBtn.classList.remove('paid'); payBtn.textContent = 'Replay the payment · 50 sats'; }
-      if (resetBtn) resetBtn.style.display = '';
-    }
-    function resetConsole() { showCompleted(); }
-    if (payBtn) {
-      payBtn.addEventListener('click', function () {
-        clearTimers();
-        payBtn.disabled = true;
-        payBtn.textContent = 'Replaying the recorded run…';
-        trace.innerHTML = '';
-        lines.forEach(function (ln, i) {
-          timers.push(setTimeout(function () {
-            var div = document.createElement('div');
-            div.className = 'console-line on';
-            div.innerHTML = ln.h;
-            trace.appendChild(div);
-            if (i === lines.length - 1) {
-              if (finalityEl) finalityEl.textContent = 'finality: 5,492 ms · 20/20 settled';
-              payBtn.classList.add('paid');
-              payBtn.textContent = 'Paid · 50 sats';
-              if (resetBtn) resetBtn.style.display = '';
-            }
-          }, 650 * (i + 1)));
-        });
-      });
-    }
-    if (resetBtn) resetBtn.addEventListener('click', resetConsole);
-    resetConsole();
-  }
 })();
