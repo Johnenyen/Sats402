@@ -78,6 +78,8 @@ img, video { display: block; max-width: 100%; }
 .lockup-mark { width: 24px; height: 24px; flex: none; }
 .nav-links { display: flex; gap: 24px; font-size: 14px; color: var(--muted); }
 .nav-links a:hover { color: var(--fg); }
+.nav-links a.active { background: var(--btn-bg); color: var(--btn-fg); border-radius: 999px; padding: 6px 12px; }
+.nav-links a.active:hover { color: var(--btn-fg); }
 .nav-cta { margin-left: auto; display: flex; gap: 8px; align-items: center; }
 .nav-cta .btn { height: 36px; padding: 0 16px; font-size: 13px; }
 .nav-text { font-size: 14px; color: var(--muted); padding: 0 8px; transition: color .2s; }
@@ -392,6 +394,7 @@ h2 { font-size: clamp(34px, 4.2vw, 52px); font-weight: 500; line-height: 1.04; l
   .nav.open .nav-cta { display: flex; width: 100%; margin: 4px 0 0; order: 4; }
   .nav.open .nav-cta .theme-toggle { display: none; }
   .nav.open .nav-cta .btn { flex: 1; height: 44px; }
+  .nav.open .nav-links a.active { padding: 10px 16px; }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
   .f-lead { grid-column: 1 / -1; }
   .film-row, .lib-grid { grid-template-columns: 1fr 1fr; }
@@ -481,12 +484,23 @@ pre code { font: inherit; color: inherit; background: none; padding: 0; }
 .result { padding: 16px; border-radius: 16px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
 .result table td { border-top: 1px solid var(--line); }
 
+/* inner-page hero: the heading sits on the bone, the cards below */
+.page-hero { padding: clamp(48px, 7vw, 88px) 0 0; }
+.page-hero h1 { font-size: clamp(34px, 4.2vw, 52px); font-weight: 500; line-height: 1.04; letter-spacing: -0.025em; color: var(--fg-strong); }
+.page-hero .cta { margin-top: 24px; }
+.page-hero .features { margin-top: 24px; }
+
 /* services page */
 .price-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
-.price-hero-col { border-radius: 16px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); padding: 20px; }
-.price-hero-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.price-hero-rate { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; color: var(--fg-strong); }
+.price-hero-col { border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); padding: 16px; }
+.price-hero-body { padding: 16px 4px 4px; }
 .price-hero-sub { margin-top: 8px; font-size: 13px; color: var(--muted); }
+/* striped film strip with the big price, inset like the technique card panel */
+.svc-strip { border-radius: 12px; padding: 20px 20px 16px; display: flex; align-items: flex-end; min-height: 120px; }
+.svc-price { font-size: 44px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; color: var(--fg-strong); }
+.svc-price span { font-size: 16px; font-weight: 400; color: var(--red); }
+.svc-head { margin-top: 20px; }
+.svc-head h2 { margin-top: 8px; }
 .features { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
 .feature { height: 28px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
 .demo-mini-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
@@ -510,9 +524,10 @@ pre code { font: inherit; color: inherit; background: none; padding: 0; }
 .sample-preview-title { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 12px; }
 .sample-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .sample-card { border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.sample-strip { height: 56px; }
 .sample-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; font-size: 13px; font-weight: 500; }
 .sample-card pre { margin-top: 0; border-radius: 0; box-shadow: none; }
-.demo-out { padding: 20px; }
+.demo-out { padding: 20px; border-radius: 16px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
 .demo-status { font-size: 14px; font-weight: 500; margin: 0 0 12px; }
 .demo-summary h3 { font-size: 16px; font-weight: 500; margin-bottom: 12px; }
 .demo-summary .row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
@@ -522,8 +537,6 @@ pre code { font: inherit; color: inherit; background: none; padding: 0; }
 .demo-error b { color: var(--red); font-weight: 500; }
 .spin { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line-2); border-top-color: var(--red); animation: spin .8s linear infinite; vertical-align: -2px; margin-right: 8px; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.card-price-hero { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; color: var(--fg-strong); }
-.card-price-hero span { font-size: 14px; color: var(--muted); font-weight: 400; }
 
 /* requirements page */
 .req-status-strip { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 20px; padding: 16px; border-radius: 16px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; }

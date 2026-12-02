@@ -27,11 +27,10 @@
     <span>sats402</span>
   </a>
   <nav class="nav-links" aria-label="Sections">
-    <a href="/#tariff">Tariff</a>
-    <a href="/#run">The run</a>
-    <a href="/#services">Services</a>
-    <a href="/#receipts">Receipts</a>
-    <a href="/#faq">FAQ</a>
+    <a href="/services" class="active" aria-current="page">Services</a>
+    <a href="/verify">Verify</a>
+    <a href="/requirements">Requirements</a>
+    <a href="/docs">Docs</a>
   </nav>
   <div class="nav-cta">
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
@@ -58,7 +57,7 @@
 
 <div class="wrap">
 
-  <div class="frame">
+  <div class="page-hero">
     <span class="eyebrow"><span class="dot"></span> Live services</span>
     <h1>What agents buy<span class="grad"> — and run one, right here.</span></h1>
     <p class="lede">
@@ -66,24 +65,6 @@
       then the model. Every endpoint speaks x402: call it, pay the challenge,
       retry. No accounts, no API keys, no subscriptions.
     </p>
-
-    <!-- Price Summary Grid in Hero -->
-    <div class="price-hero-grid">
-      <div class="price-hero-col">
-        <div class="price-hero-heading">
-          <span class="pill blue">Data feeds</span>
-          <span class="price-hero-rate">5 sats / call</span>
-        </div>
-        <div class="price-hero-sub">BTC price, fee estimates, network state</div>
-      </div>
-      <div class="price-hero-col">
-        <div class="price-hero-heading">
-          <span class="pill lav">AI inference</span>
-          <span class="price-hero-rate">50 sats / call</span>
-        </div>
-        <div class="price-hero-sub">Grounded completion with live upstream daemon fact</div>
-      </div>
-    </div>
 
     <!-- Hero CTAs -->
     <div class="cta" style="margin-top:20px;">
@@ -98,6 +79,24 @@
       <span class="feature">Atomic sat payments</span>
       <span class="feature">Zero accounts</span>
       <span class="feature">Every call leaves a receipt</span>
+    </div>
+  </div>
+
+  <!-- Price Summary Grid in Hero -->
+  <div class="price-hero-grid">
+    <div class="price-hero-col">
+      <div class="tex-stripes svc-strip"><span class="svc-price">5 <span>sats / call</span></span></div>
+      <div class="price-hero-body">
+        <span class="mono">Data feeds</span>
+        <p class="price-hero-sub">BTC price, fee estimates, network state</p>
+      </div>
+    </div>
+    <div class="price-hero-col">
+      <div class="tex-stripes svc-strip"><span class="svc-price">50 <span>sats / call</span></span></div>
+      <div class="price-hero-body">
+        <span class="mono">AI inference</span>
+        <p class="price-hero-sub">Grounded completion with live upstream daemon fact</p>
+      </div>
     </div>
   </div>
 
@@ -173,9 +172,10 @@
       <div class="sample-preview-title">Sample Response Previews (what you get upon payment)</div>
       <div class="sample-grid">
         <div class="sample-card">
+          <div class="tex-stripes sample-strip" aria-hidden="true"></div>
           <div class="sample-card-head">
             <span class="name">Grounded AI Completion</span>
-            <span class="pill lav">50 sats</span>
+            <span class="pill">50 sats</span>
           </div>
           <pre>{
   "question": "What is the recommended fee?",
@@ -187,9 +187,10 @@
 }</pre>
         </div>
         <div class="sample-card">
+          <div class="tex-stripes sample-strip" aria-hidden="true"></div>
           <div class="sample-card-head">
             <span class="name">BTC Price Feed</span>
-            <span class="pill blue">5 sats</span>
+            <span class="pill">5 sats</span>
           </div>
           <pre>{
   "asset": "bitcoin",
@@ -199,9 +200,10 @@
 }</pre>
         </div>
         <div class="sample-card">
+          <div class="tex-stripes sample-strip" aria-hidden="true"></div>
           <div class="sample-card-head">
             <span class="name">Bitcoin Fee Estimates</span>
-            <span class="pill lime">5 sats</span>
+            <span class="pill">5 sats</span>
           </div>
           <pre>{
   "unit": "sat/vB",
@@ -213,9 +215,10 @@
 }</pre>
         </div>
         <div class="sample-card">
+          <div class="tex-stripes sample-strip" aria-hidden="true"></div>
           <div class="sample-card-head">
             <span class="name">Tachi Network State</span>
-            <span class="pill blue">5 sats</span>
+            <span class="pill">5 sats</span>
           </div>
           <pre>{
   "ledger_fee_sat": {
@@ -236,12 +239,10 @@
     </div>
   </div>
   <div class="frame" id="price">
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
-      <div>
-        <span class="pill blue">Market data</span>
-        <h2 style="margin:8px 0 0">BTC market price feed</h2>
-      </div>
-      <div class="card-price-hero">5 <span>sats / call</span></div>
+    <div class="tex-stripes svc-strip"><span class="svc-price">5 <span>sats / call</span></span></div>
+    <div class="svc-head">
+      <span class="pill">Market data</span>
+      <h2>BTC market price feed</h2>
     </div>
     <p class="section-sub">
       The number agents check most: live BTC price in USD with 24-hour change.
@@ -274,12 +275,10 @@
   </div>
 
   <div class="frame" id="fees">
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
-      <div>
-        <span class="pill lime">Mempool data</span>
-        <h2 style="margin:8px 0 0">Bitcoin fee estimates</h2>
-      </div>
-      <div class="card-price-hero">5 <span>sats / call</span></div>
+    <div class="tex-stripes svc-strip"><span class="svc-price">5 <span>sats / call</span></span></div>
+    <div class="svc-head">
+      <span class="pill">Mempool data</span>
+      <h2>Bitcoin fee estimates</h2>
     </div>
     <p class="section-sub">
       The live next-block fee ladder: fastest, half-hour, hour, economy, minimum.
@@ -315,12 +314,10 @@
   </div>
 
   <div class="frame" id="network">
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
-      <div>
-        <span class="pill blue">Network data</span>
-        <h2 style="margin:8px 0 0">Tachi network state</h2>
-      </div>
-      <div class="card-price-hero">5 <span>sats / call</span></div>
+    <div class="tex-stripes svc-strip"><span class="svc-price">5 <span>sats / call</span></span></div>
+    <div class="svc-head">
+      <span class="pill">Network data</span>
+      <h2>Tachi network state</h2>
     </div>
     <p class="section-sub">
       Settlement-layer state for the network the money moves on: ledger fee,
@@ -354,12 +351,10 @@
   </div>
 
   <div class="frame" id="inference">
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
-      <div>
-        <span class="pill lav">Inference</span>
-        <h2 style="margin:8px 0 0">Grounded AI completion</h2>
-      </div>
-      <div class="card-price-hero">50 <span>sats / call</span></div>
+    <div class="tex-stripes svc-strip"><span class="svc-price">50 <span>sats / call</span></span></div>
+    <div class="svc-head">
+      <span class="pill">Inference</span>
+      <h2>Grounded AI completion</h2>
     </div>
     <p class="section-sub">
       A model call that is grounded in live data it bought itself. This service
