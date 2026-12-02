@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#F6F4EF" />
+<meta name="theme-color" content="#F4F2EE" />
 <title>Sats402 — x402 pay-per-request in native sats on Tachi</title>
 <meta name="description" content="SDK and protocol for x402 pay-per-request payments in native sats on Tachi. Agents pay per call for live data and inference. No accounts, no API keys." />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -21,372 +21,419 @@
 </head>
 <body>
 
-<div class="header-wrap" id="headerWrap">
-  <header class="pill">
-    <a class="brand" href="#top" aria-label="Sats402 home">
-      <span class="brand-mark" aria-hidden="true">S</span>
-      <span class="brand-name">Sats402.</span>
-    </a>
-    <span class="header-spacer"></span>
-    <nav class="site-nav" aria-label="Sections">
-      <a href="#what">What it does</a>
-      <a href="#services">Services</a>
-      <a href="#proofs">Verify</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <div class="header-tools">
-      <button class="icon-btn" type="button" id="searchBtn" aria-label="Search" title="Search (Ctrl-K)">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      </button>
-      <button class="icon-btn" type="button" id="themeBtn" aria-label="Switch to dark mode" title="Dark mode">
-        <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-        <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-      <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-    <a class="btn btn-accent" href="#services">Run a real payment</a>
-  </header>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#what">What it does</a>
+<header class="nav" id="topNav">
+  <a class="lockup" href="#top" aria-label="Sats402 home">
+    <svg class="lockup-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#D2402A"/><text x="12" y="17.5" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF" font-family="Geist, sans-serif">S</text></svg>
+    <span>sats402</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#tariff">Tariff</a>
+    <a href="#run">The run</a>
     <a href="#services">Services</a>
-    <a href="#proofs">Verify</a>
+    <a href="#receipts">Receipts</a>
     <a href="#faq">FAQ</a>
-    <a class="cta" href="#services">Run a real payment</a>
+  </nav>
+  <div class="nav-cta">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 9.5A6 6 0 1 1 6.5 2 4.8 4.8 0 0 0 14 9.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M13.1 2.9l-1.4 1.4M4.3 11.7l-1.4 1.4"/></svg>
+    </button>
+    <a class="nav-text" href="#verify">Verify</a>
+    <a class="btn btn-white" href="#services">Run a real payment</a>
+    <a class="star-btn" href="https://github.com/Johnenyen/Sats402" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5l2.1 4.2 4.6.7-3.3 3.2.8 4.6L8 12.1l-4.2 2.1.8-4.6L1.3 6.4l4.6-.7L8 1.5z"/></svg>
+      <span>Star</span>
+      <span class="star-count"><svg class="star-ico" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" style="width:12px;height:12px"><path d="M6 1l1.6 3.2 3.4.5-2.5 2.4.6 3.4L6 8.9 2.9 10.5l.6-3.4L1 4.7l3.4-.5L6 1z"/></svg>0</span>
+    </a>
   </div>
-</div>
+  <div class="nav-mobile-end">
+    <button class="theme-toggle" id="themeToggleM" aria-label="Toggle dark mode">
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 9.5A6 6 0 1 1 6.5 2 4.8 4.8 0 0 0 14 9.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M13.1 2.9l-1.4 1.4M4.3 11.7l-1.4 1.4"/></svg>
+    </button>
+    <button class="nav-menu" id="navMenu" aria-label="Menu"><span></span><span></span></button>
+  </div>
+  <div class="nav-progress" id="navProgress"></div>
+</header>
 
 <main id="top">
-
-  <!-- Hero -->
+<!-- HERO -->
+<section class="hero-wrap">
   <div class="hero">
-    <div class="hero-inner">
-      <h1><span class="h1-line">Agents pay per call.</span><br /><span class="h1-line">In native <span class="accent">sats.</span></span></h1>
-      <p class="lede">Sats402 is the SDK and protocol for x402 pay-per-request payments in native sats on Tachi. Agents pay per call for live data and inference. No accounts. No API keys. No custodian.</p>
-      <div class="hero-cta">
-        <a class="btn btn-accent" href="#services">Run a real payment &rarr;</a>
-        <a class="btn btn-ghost" href="#proofs">Verify a settlement</a>
-      </div>
-      <p class="hero-note">LIVE ON TACHI-SIGNET-1 &middot; 20/20 SETTLED &middot; 5,476 MS P50</p>
+    <a class="announce" href="#run">New: recorded run, 20/20 settled <b>·</b> p50 5,476 ms <svg class="announce-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+    <h1 class="hero-title">Every call has a price.<br>Every price has a <span class="frameword">receipt<span class="frameline"><i></i><i></i><i></i><b></b></span></span>.</h1>
+    <p class="hero-sub">Sats402 is the SDK and protocol for x402 pay-per-request payments in native sats on Tachi. Agents pay per call for live data and inference. No accounts. No API keys. No custodian.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-white btn-lg" href="#services">Run a real payment <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 3.5L13.5 8 9 12.5"/></svg></a>
+      <a class="btn btn-dark btn-lg" href="#verify">Verify a settlement</a>
     </div>
   </div>
+</section>
 
-  <!-- Marquee -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marqueeTrack">
-      <span>402 PAYMENT-REQUIRED</span><span>TACHI_TX</span><span>20/20 SETTLED</span><span>5,476 MS P50</span><span>50 SATS</span><span>NO ACCOUNTS</span><span>NO API KEYS</span><span>OP_FREEDOM ROUND 1 WINNER</span>
+<!-- BENTO -->
+<section class="bento" id="tariff" aria-label="The recorded run">
+  <article class="card card-wide card-console reveal">
+    <div class="mc-hud"><span id="frameCounter">001 / 002</span><span>RECORDED RUN</span></div>
+    <button class="mc-replay" id="consoleReplayTop">Replay</button>
+    <div class="console-trace" id="consoleTrace" aria-live="polite"></div>
+    <footer class="card-foot"><span>Payment console</span><button id="consoleReplayFoot">Replay the payment →</button></footer>
+  </article>
+
+  <article class="card reveal">
+    <div class="chat">
+      <div class="bubble bubble-me">&ldquo;What is the recommended fee on this Tachi network right now, and is 50 sats enough for ten calls?&rdquo;</div>
+      <div class="think"><i></i>Reading run-evidence.json</div>
+      <div class="bubble bubble-agent">Recommended fee <b>1 sat/vB</b> (min, avg and recommended all match). For ten calls, 10 × 1 sat = 10 sats. <b>50 sats is more than enough.</b></div>
+      <div class="bubble bubble-agent">The inference service bought the fact for 5 sats before answering. The answer is grounded in the paid fact.</div>
+    </div>
+    <div class="chat-read" style="margin-top:16px"><span><b>50 sats</b> · buy the answer</span><span><b>5 sats</b> · buy the fact</span></div>
+    <footer class="card-foot"><span>Order slip</span><a href="#run">The run</a></footer>
+  </article>
+
+  <article class="card reveal">
+    <div class="strip">
+      <div class="strip-track">
+        <div class="sf"><b>01 · Call</b><span>402 challenge</span></div>
+        <div class="sf now"><b>02 · Pay</b><span>tachi_tx · 50 sats</span></div>
+        <div class="sf"><b>03 · Retry</b><span>200 + receipt</span></div>
+      </div>
+    </div>
+    <div class="strip-read"><span class="strip-tc mono">3 requests · 1 settlement</span><span class="mono">exact amount</span></div>
+    <footer class="card-foot"><span>Break down</span><a href="#protocol">How</a></footer>
+  </article>
+
+  <article class="card reveal">
+    <svg class="ease" viewBox="0 0 320 170" aria-hidden="true">
+      <g class="ease-grid"><line x1="0" y1="42" x2="320" y2="42"/><line x1="0" y1="84" x2="320" y2="84"/><line x1="0" y1="126" x2="320" y2="126"/><line x1="80" y1="0" x2="80" y2="170"/><line x1="160" y1="0" x2="160" y2="170"/><line x1="240" y1="0" x2="240" y2="170"/></g>
+      <path class="ease-path" id="latencyPath" d="M0,150 L16,60 L32,120 L48,40 L64,140 L80,55 L96,110 L112,35 L128,130 L144,50 L160,115 L176,45 L192,125 L208,58 L224,105 L240,38 L256,135 L272,52 L288,118 L304,42 L320,128" fill="none"/>
+      <g class="ease-ghosts"><circle cx="16" cy="60" r="4"/><circle cx="112" cy="35" r="4"/><circle cx="240" cy="38" r="4"/></g>
+      <circle class="ease-dot" cx="304" cy="42" r="5"/>
+    </svg>
+    <div class="ease-pick" id="latencyPills">
+      <button class="chip on" data-stat="p50">p50 · 5,476 ms</button>
+      <button class="chip" data-stat="p95">p95 · 5,682 ms</button>
+      <button class="chip" data-stat="max">max · 5,699 ms</button>
+    </div>
+    <footer class="card-foot"><span id="latencyLabel">Timing · p50 round-trip 5,476 ms</span><a href="#run">Why</a></footer>
+  </article>
+
+  <article class="card reveal">
+    <div class="tech-deck" id="techDeck">
+      <div class="tc" id="techCard">
+        <div class="tc-frames"><span></span><span></span><span></span></div>
+        <div class="tc-title" id="tcTitle"><b>50 sats</b> · buy the answer</div>
+        <p id="tcBody">A model completion, committed on-chain. The inference service bought the fact first, then answered from it.</p>
+        <dl>
+          <dt>use</dt><dd id="tcUse">buy the answer</dd>
+          <dt>principle</dt><dd id="tcPrinciple">exact amount</dd>
+          <dt>seen in</dt><dd id="tcSeen">2 receipts</dd>
+        </dl>
+      </div>
+    </div>
+    <footer class="card-foot"><span>Technique cards</span><button class="tech-next" id="techNext">Next card</button></footer>
+  </article>
+
+  <article class="card card-tape reveal">
+    <div class="tape">
+      <svg class="tape-wave" viewBox="0 0 640 140" preserveAspectRatio="none" aria-hidden="true" id="tapeWave"></svg>
+      <div class="tape-marks">
+        <div><b><i>50 sats</i> — buy the answer</b><span class="mono">ec663777…ecd920a · epoch 1256790</span></div>
+        <div><b><i>5 sats</i> — buy the fact</b><span class="mono">2404dcce…f4ea5 · epoch 1256791</span></div>
+        <div><b><i>171 sats</i> — buyer spent</b><span class="mono">50 answer + 100 burst + 1 per settlement</span></div>
+      </div>
+    </div>
+    <div class="tape-rows">
+      <div class="tape-row"><span><b>50 sats · buy the answer</b> <span class="mono"><a href="/verify?tx=ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">ec663777…ecd920a</a> · epoch 1256790</span></span><span class="stamp stamp-green">COMMITTED</span></div>
+      <div class="tape-row"><span><b>5 sats · buy the fact</b> <span class="mono"><a href="/verify?tx=2404dcce82c9299ecbacae9919c359c3cf1147979263d8f9045d280e295f4ea5">2404dcce…f4ea5</a> · epoch 1256791</span></span><span class="stamp stamp-green">COMMITTED</span></div>
+    </div>
+    <p class="tape-stats" id="consoleRoundTrip">p50 round-trip: 5,476 ms · 20/20 settled · buyer spent 171 sats in the run</p>
+    <p class="tape-note">This console replays the recorded run (<b>run-evidence.json</b>). No sats move here, and nothing on this page is a live settlement. The live product makes the real settlement — run it on <a href="#services">services</a>.</p>
+    <p class="tape-note">Recorded failures in the same run: a 49-sat payment against the 50-sat challenge was rejected (<span class="mono">402 invalid_payment_requirements</span>, no second charge); a call over the session budget was refused locally, before any transaction existed.</p>
+    <footer class="card-foot"><span>Receipt tape</span><span><button id="consolePay" style="color:var(--fg);font-weight:500">Replay the payment · 50 sats</button> · <button id="consoleReset">Reset</button></span></footer>
+  </article>
+</section>
+
+<!-- PROTOCOL -->
+<section class="agents reveal" id="protocol">
+  <div class="agents-copy">
+    <h2>One protocol<br>Every call</h2>
+    <p>Hand an agent a brief. It asks for a resource, the service answers 402 with a challenge, the agent pays exactly the price, and the service serves the resource with a receipt. No custodian ever moves the funds.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-white" href="/docs">Read the docs</a>
+      <a class="btn btn-dark" href="#services">See the services</a>
+    </div>
+    <dl class="stats">
+      <div><dt data-count="20">0</dt><dd>calls settled on-chain</dd></div>
+      <div><dt data-count="4">0</dt><dd>live services</dd></div>
+      <div><dt data-count="65">0</dt><dd>sats for one of each</dd></div>
+    </dl>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="dots"><i></i><i></i><i></i></span><button class="code-copy" id="copyCli">Copy</button></div>
+    <div class="code-body" id="codeBody"><span class="c"># verify any settlement from a checkout</span>
+<span class="k">$</span> <span class="p">node</span> packages/cli/bin/sats402.mjs verify <span class="r">ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a</span>
+<span class="c"># → committed · epoch 1256790 · 50 sats</span>
+<span class="k">$</span> <span class="p">git clone</span> https://github.com/Johnenyen/Sats402</div>
+    <div class="code-tabs">
+      <button class="chip on" data-tab="cli">CLI</button>
+      <button class="chip" data-tab="sdk">SDK</button>
+      <button class="chip" data-tab="api">API</button>
     </div>
   </div>
+</section>
 
-  <!-- What it does -->
-  <section class="block" id="what">
-    <h2>What it does</h2>
-    <p class="sub">Five properties, spelled out. Hover any card.</p>
-    <div class="proof-grid">
-      <a class="proof-card" href="#faq">
-        <span class="letter">S</span><span class="arrow" aria-hidden="true">&#8599;</span>
-        <h3>Spend policy in the SDK</h3>
-        <p>Per-call cap, session budget, payee allowlist. A call that breaks policy is refused locally, before any transaction exists.</p>
-      </a>
-      <a class="proof-card" href="#proofs">
-        <span class="letter">A</span><span class="arrow" aria-hidden="true">&#8599;</span>
-        <h3>Agent signs its own transaction</h3>
-        <p>The key that owns the sats signs the payment. Verifiers hold no key.</p>
-      </a>
-      <a class="proof-card" href="#run">
-        <span class="letter">T</span><span class="arrow" aria-hidden="true">&#8599;</span>
-        <h3>Three requests, that&rsquo;s the protocol</h3>
-        <p>402 challenge, tachi_tx settlement, 200 delivery. That&rsquo;s the whole protocol.</p>
-      </a>
-      <a class="proof-card" href="#proofs">
-        <span class="letter">S</span><span class="arrow" aria-hidden="true">&#8599;</span>
-        <h3>Settlement committed on-chain</h3>
-        <p>5,476 ms p50 round-trip. Daemon-returned and re-fetchable by anyone.</p>
-      </a>
-      <a class="proof-card" href="#services">
-        <span class="letter wide">402</span><span class="arrow" aria-hidden="true">&#8599;</span>
-        <h3>402 pay-per-request</h3>
-        <p>The service issues price in sats and payee key on first request. No accounts, no API keys.</p>
-      </a>
+<!-- SERVICES -->
+<section class="library reveal" id="services">
+  <div class="films-head">
+    <div>
+      <h2>The services</h2>
+      <p>Four live services, priced in sats, each one runnable. Amounts are sat strings, exact match required.</p>
     </div>
-  </section>
+    <a class="chip" href="#services">See all 4</a>
+  </div>
+  <div class="lib-grid">
+    <article class="lib-card">
+      <div class="lib-thumb"><span class="lib-price">5 <i>sats</i></span></div>
+      <div class="lib-body">
+        <span class="lib-brand">GET /api/services/price</span>
+        <h3>BTC market price feed</h3>
+        <p>Live BTC price in USD with 24h change.</p>
+        <div class="lib-tags"><span>CoinGecko</span><span>live</span><span>5 sats</span></div>
+        <a class="lib-run" href="/services#price">Run</a>
+      </div>
+    </article>
+    <article class="lib-card">
+      <div class="lib-thumb"><span class="lib-price">5 <i>sats</i></span></div>
+      <div class="lib-body">
+        <span class="lib-brand">GET /api/services/fees</span>
+        <h3>Bitcoin fee estimates</h3>
+        <p>Live next-block fee ladder in sat/vB.</p>
+        <div class="lib-tags"><span>mempool.space</span><span>live</span><span>5 sats</span></div>
+        <a class="lib-run" href="/services#fees">Run</a>
+      </div>
+    </article>
+    <article class="lib-card">
+      <div class="lib-thumb"><span class="lib-price">5 <i>sats</i></span></div>
+      <div class="lib-body">
+        <span class="lib-brand">GET /api/services/network</span>
+        <h3>Tachi network state</h3>
+        <p>Ledger fee, epoch height, network.</p>
+        <div class="lib-tags"><span>Tachi daemon</span><span>no cache</span><span>5 sats</span></div>
+        <a class="lib-run" href="/services#network">Run</a>
+      </div>
+    </article>
+    <article class="lib-card">
+      <div class="lib-thumb"><span class="lib-price">50 <i>sats</i></span></div>
+      <div class="lib-body">
+        <span class="lib-brand">POST /api/services/inference</span>
+        <h3>Grounded AI completion</h3>
+        <p>A model answer grounded in live data the service buys itself first.</p>
+        <div class="lib-tags"><span>NVIDIA NIM</span><span>grounded</span><span>50 sats</span></div>
+        <a class="lib-run" href="/services#inference">Run</a>
+      </div>
+    </article>
+  </div>
+</section>
 
-  <!-- Numbers -->
-  <section class="block" id="numbers" style="padding-top:0;">
-    <h2>The numbers so far</h2>
-    <p class="sub">Measured from the run, not from marketing.</p>
-    <div class="numbers-grid">
-      <div class="number-cell">
-        <div class="fig">20/20</div>
-        <p>Settled on-chain, re-fetchable by anyone.</p>
-      </div>
-      <div class="number-cell">
-        <div class="fig">5,476 <em>ms</em></div>
-        <p>p50 round-trip across 20 consecutive calls on tachi-signet-1.</p>
-      </div>
-      <div class="number-cell">
-        <div class="fig">50 <em>sats</em></div>
-        <p>Per grounded AI call. Data feeds cost 5 sats per call.</p>
-      </div>
-      <div class="number-cell">
-        <div class="fig">171 <em>sats</em></div>
-        <p>Buyer spend in the recorded run. 50 for the answer, 100 across the 20-call burst, 1 sat per settlement.</p>
-      </div>
+<!-- PRINCIPLES -->
+<section class="principles inverse reveal" id="run">
+  <h2>Three requests, measured</h2>
+  <p class="section-sub">Measured from the recorded run, not from marketing. Turn the dial.</p>
+  <div class="dial-wrap">
+    <div class="dial" id="dial" role="button" tabindex="0" aria-label="Next request">
+      <svg class="dial-face" viewBox="0 0 340 340" aria-hidden="true">
+        <g class="dial-ticks" id="dialTicks"></g>
+        <g class="dial-knob" id="dialKnob">
+          <circle class="knob" cx="170" cy="170" r="118"></circle>
+          <rect class="knob-notch" x="166" y="62" width="8" height="26" rx="4"></rect>
+        </g>
+      </svg>
+      <div class="dial-num"><span class="dial-n" id="dialNum">01</span> / 03</div>
     </div>
-  </section>
-
-  <!-- Watch the run -->
-  <section class="block" id="run" style="padding-top:0;">
-    <h2>Watch the run</h2>
-    <p class="sub">The recorded run from Oct 16, 2026, replayed in this console. One question, two settlements: the agent buys the answer for 50 sats, and the inference service buys the fact for 5 sats.</p>
-    <div class="console">
-      <div class="console-head">
-        <span class="console-title">Payment console &middot; <span class="rec">recorded run</span> &middot; Oct 16, 2026 &middot; tachi-signet-1</span>
-        <span class="console-tag">2 receipts &middot; committed</span>
-      </div>
-      <div class="console-body">
-        <div class="console-trace" id="consoleTrace"></div>
-        <div class="console-receipts">
-          <div class="receipt">
-            <div class="receipt-top"><b>50 sats &middot; buy the answer</b><span class="receipt-badge">Committed</span></div>
-            <div class="receipt-meta"><a href="/verify?tx=ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a">ec663777&hellip;ecd920a</a> &middot; epoch 1256790</div>
-          </div>
-          <div class="receipt">
-            <div class="receipt-top"><b>5 sats &middot; buy the fact</b><span class="receipt-badge">Committed</span></div>
-            <div class="receipt-meta"><a href="/verify?tx=2404dcce82c9299ecbacae9919c359c3cf1147979263d8f9045d280e295f4ea5">2404dcce&hellip;f4ea5</a> &middot; epoch 1256791</div>
-          </div>
-        </div>
-        <div class="console-stats"><span id="consoleRoundTrip">p50 round-trip: 5,476 ms &middot; 20/20 settled &middot; buyer spent 171 sats in the run</span></div>
-      </div>
-      <div class="console-actions">
-        <button type="button" class="console-pay" id="consolePay">Replay the payment &middot; 50 sats</button>
-        <button type="button" class="console-reset" id="consoleReset">Reset</button>
-      </div>
-      <div class="console-note">
-        <p>This console <b>replays the recorded run</b> (run-evidence.json). No sats move here, and nothing in this page is a live settlement. The live product makes the real settlement &mdash; run it on <a href="#services">services</a>.</p>
-        <p>Recorded failures in the same run: a 49-sat payment against the 50-sat challenge was rejected (<code>402 invalid_payment_requirements</code>, no second charge); a call over the session budget was refused locally, before any transaction existed.</p>
+    <div class="dial-read" id="dialRead">
+      <h3 class="dial-title" id="dialTitle">Call</h3>
+      <p class="dial-line" id="dialLine">The agent asks for a resource. The service answers 402 with a challenge: price in sats, payee key, network, validity window.</p>
+      <div class="dial-bar"><span class="dial-bar-fill" id="dialBar" style="width:33%"></span></div>
+      <p class="dial-count" id="dialCount">Challenge: 50 sats · payee 6267b312…a7702338f</p>
+      <div class="dial-btns">
+        <button class="btn btn-ghost" id="dialPrev">Previous</button>
+        <button class="btn btn-white" id="dialNext">Next</button>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Live services -->
-  <section class="block" id="services" style="padding-top:0;">
-    <h2>Live services</h2>
-    <p class="sub">Four live services, priced in sats, each one runnable.</p>
-    <div class="feed">
-      <article class="feed-card brackets">
-        <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
-        <div class="feed-letter" aria-hidden="true">B</div>
-        <div class="feed-body">
-          <h3>BTC market price feed</h3>
-          <p>Live BTC price in USD with 24h change.</p>
-          <a class="run-link" href="/services#price">Run it &middot; 5 sats &rarr;</a>
-        </div>
-        <div class="feed-meta">
-          <span class="badge info">5 sats</span>
-          <span class="ref">GET /api/services/price</span>
-          <span class="time">data feed</span>
-        </div>
-      </article>
-      <article class="feed-card brackets">
-        <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
-        <div class="feed-letter" aria-hidden="true">F</div>
-        <div class="feed-body">
-          <h3>Bitcoin fee estimates</h3>
-          <p>Live next-block fee ladder in sat/vB.</p>
-          <a class="run-link" href="/services#fees">Run it &middot; 5 sats &rarr;</a>
-        </div>
-        <div class="feed-meta">
-          <span class="badge info">5 sats</span>
-          <span class="ref">GET /api/services/fees</span>
-          <span class="time">data feed</span>
-        </div>
-      </article>
-      <article class="feed-card brackets">
-        <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
-        <div class="feed-letter" aria-hidden="true">T</div>
-        <div class="feed-body">
-          <h3>Tachi network state</h3>
-          <p>Ledger fee, epoch height, network.</p>
-          <a class="run-link" href="/services#network">Run it &middot; 5 sats &rarr;</a>
-        </div>
-        <div class="feed-meta">
-          <span class="badge info">5 sats</span>
-          <span class="ref">GET /api/services/network</span>
-          <span class="time">data feed</span>
-        </div>
-      </article>
-      <article class="feed-card brackets">
-        <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
-        <div class="feed-letter" aria-hidden="true">A</div>
-        <div class="feed-body">
-          <h3>Grounded AI completion</h3>
-          <p>A model answer grounded in live data the service buys itself first.</p>
-          <a class="run-link" href="/services#inference">Run it &middot; 50 sats &rarr;</a>
-        </div>
-        <div class="feed-meta">
-          <span class="badge info">50 sats</span>
-          <span class="ref">POST /api/services/inference</span>
-          <span class="time">inference</span>
-        </div>
-      </article>
+<!-- RECEIPTS -->
+<section class="films reveal" id="receipts">
+  <div class="films-head">
+    <div>
+      <h2>The receipts</h2>
+      <p>What the recorded run leaves behind. Every settlement is daemon-returned and re-fetchable by anyone.</p>
     </div>
-  </section>
+    <a class="chip" href="#receipts">See all 5</a>
+  </div>
+  <div class="film-row">
+    <article class="film">
+      <div class="film-media"><span class="stamp stamp-green">COMMITTED</span><span class="film-amt">50 <i>sats</i></span></div>
+      <p class="film-meta">RECEIPT · EPOCH 1256790</p>
+      <h3>Buy the answer</h3>
+      <p>A model completion, committed on-chain. TX ec663777…ecd920a.</p>
+    </article>
+    <article class="film">
+      <div class="film-media"><span class="stamp stamp-green">COMMITTED</span><span class="film-amt">5 <i>sats</i></span></div>
+      <p class="film-meta">RECEIPT · EPOCH 1256791</p>
+      <h3>Buy the fact</h3>
+      <p>A live daemon read. The fact the answer was grounded in. TX 2404dcce…f4ea5.</p>
+    </article>
+    <article class="film">
+      <div class="film-media"><span class="stamp stamp-ink">VERIFIED</span><span class="film-amt">20/20</span></div>
+      <p class="film-meta">BURST · 20 CALLS</p>
+      <h3>Settled</h3>
+      <p>Burst of 20 consecutive calls, all settled. p50 5,476 ms.</p>
+    </article>
+    <article class="film">
+      <div class="film-media"><span class="stamp stamp-red">REJECTED</span><span class="film-amt">49 <i>sats</i></span></div>
+      <p class="film-meta">ERROR · 402</p>
+      <h3>Rejected</h3>
+      <p>A signed payment of 49 sats against a 50-sat challenge was refused. No second charge.</p>
+    </article>
+    <article class="film">
+      <div class="film-media"><span class="stamp stamp-amber">REFUSED</span><span class="film-amt">0 <i>sats</i></span></div>
+      <p class="film-meta">POLICY · SESSION BUDGET</p>
+      <h3>Over budget · refused</h3>
+      <p>A call over the session budget was refused locally, before any transaction existed.</p>
+    </article>
+  </div>
+</section>
 
-  <!-- Example proofs -->
-  <section class="block" id="proofs" style="padding-top:0;">
-    <h2>Example proofs</h2>
-    <p class="sub">What the recorded run leaves behind.</p>
-    <div class="feed">
-      <article class="feed-card brackets">
-        <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
-        <div class="feed-letter" aria-hidden="true">A</div>
-        <div class="feed-body">
-          <h3>50 sats &middot; buy the answer</h3>
-          <p>Agent to inference service, a model completion. Committed on-chain, daemon-returned and re-fetchable.</p>
-        </div>
-        <div class="feed-meta">
-          <span class="badge ok">Committed</span>
-          <span class="ref">ec663777&hellip;ecd920a</span>
-          <span class="time">epoch 1256790</span>
-        </div>
-      </article>
-      <article class="feed-card brackets">
-        <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
-        <div class="feed-letter" aria-hidden="true">F</div>
-        <div class="feed-body">
-          <h3>5 sats &middot; buy the fact</h3>
-          <p>Inference service to data service, a live daemon read. The fact the answer was grounded in.</p>
-        </div>
-        <div class="feed-meta">
-          <span class="badge ok">Committed</span>
-          <span class="ref">2404dcce&hellip;f4ea5</span>
-          <span class="time">epoch 1256791</span>
-        </div>
-      </article>
-      <article class="feed-card brackets">
-        <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
-        <div class="feed-letter" aria-hidden="true">2</div>
-        <div class="feed-body">
-          <h3>20/20 settled</h3>
-          <p>Burst of 20 consecutive calls, all settled on-chain. Round-trip 5,476 ms p50, re-fetchable by anyone.</p>
-        </div>
-        <div class="feed-meta">
-          <span class="badge info">Verified</span>
-          <span class="ref">burst &middot; 20 calls</span>
-          <span class="time">p50 5,476 ms</span>
-        </div>
-      </article>
-      <article class="feed-card brackets">
-        <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
-        <div class="feed-letter" aria-hidden="true">X</div>
-        <div class="feed-body">
-          <h3>49 sats rejected</h3>
-          <p>A signed payment of 49 sats against a 50-sat challenge was refused. Nothing served, no second charge.</p>
-        </div>
-        <div class="feed-meta">
-          <span class="badge void">Rejected</span>
-          <span class="ref">402 invalid_payment_requirements</span>
-          <span class="time">no second charge</span>
-        </div>
-      </article>
-      <article class="feed-card brackets">
-        <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
-        <div class="feed-letter" aria-hidden="true">&Oslash;</div>
-        <div class="feed-body">
-          <h3>Over budget refused</h3>
-          <p>A call over the session budget was refused locally, before any transaction existed.</p>
-        </div>
-        <div class="feed-meta">
-          <span class="badge warn">Refused</span>
-          <span class="ref">session budget</span>
-          <span class="time">no transaction made</span>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Builders -->
-  <section class="block" id="builders" style="padding-top:0;">
-    <div class="install-card brackets">
-      <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+<!-- BUILDERS -->
+<section class="oss reveal" id="builders">
+  <div class="oss-card">
+    <div class="oss-inner">
       <div>
-        <h2>For builders</h2>
-        <p>The same protocol as an SDK and CLI. The full source is at <a href="https://github.com/Johnenyen/Sats402" target="_blank" rel="noopener">github.com/Johnenyen/Sats402</a>.</p>
+        <h2>Open source<br>Bring a proof</h2>
+        <p>The protocol gets better with every settlement someone verifies. Star the repo, run the demo, or send a proof you think belongs here.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-white" href="https://github.com/Johnenyen/Sats402" target="_blank" rel="noopener">Star the repo</a>
+          <a class="btn btn-dark" href="#services">Add a service</a>
+        </div>
       </div>
-      <div class="code-block" aria-label="Clone and verify commands"><span class="prompt">$</span> git clone https://github.com/Johnenyen/Sats402<br /><span class="prompt">$</span> node packages/cli/bin/sats402.mjs verify ec6637778dba7b5a51cdf90d1f0417d60fdb72f0ad75f6d99bfcc3573ecd920a</div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="block" id="faq" style="padding-top:0;">
-    <h2>FAQ</h2>
-    <p class="sub">Straight answers, no fine print doing quiet work.</p>
-    <div class="faq-card">
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false">What is Sats402?<span class="plus" aria-hidden="true">+</span></button>
-        <div class="faq-a">The SDK and protocol for x402 pay-per-request payments in native sats on Tachi. Agents pay per call for live data and inference: no accounts, no API keys, no custodian. Settlement is a <code>tachi_tx</code> the agent signs itself, verified by reading the chain.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false">How does a payment work?<span class="plus" aria-hidden="true">+</span></button>
-        <div class="faq-a">Three requests. The agent asks for a resource. The service answers <code>402</code> with a challenge: price in sats, payee key, network, validity window. The agent signs and broadcasts its own <code>tachi_tx</code> for exactly the price. It retries with the settlement proof, the service re-fetches the transaction from the daemon, sees committed funds, and serves the resource with a <code>PAYMENT-RESPONSE</code> receipt.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false">How much does a call cost?<span class="plus" aria-hidden="true">+</span></button>
-        <div class="faq-a">The three data feeds cost 5 sats per call: BTC market price, Bitcoin fee estimates, and Tachi network state. The grounded AI completion costs 50 sats per call, and it buys the live fact it needs for 5 sats before answering. Amounts are sat strings, exact match required: no rounding, no fees added, no tolerance.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false">How do I verify a settlement?<span class="plus" aria-hidden="true">+</span></button>
-        <div class="faq-a">Three ways, all read-only and none needing keys: paste the tx id on the <a href="/verify">verify page</a>, open <code>GET /receipt/&lt;txid&gt;</code> for JSON, or run <code>node packages/cli/bin/sats402.mjs verify &lt;txid&gt;</code> from a checkout. A settlement record is daemon-returned and re-fetchable by anyone.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false">What happens if I pay the wrong amount?<span class="plus" aria-hidden="true">+</span></button>
-        <div class="faq-a">It is rejected and nothing is served. In the recorded run, a signed payment of 49 sats against a 50-sat challenge was refused with <code>402 invalid_payment_requirements</code>, and no second charge happened. A settlement is also never charged twice: a retry with the same proof returns the original response while the server still holds it.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false">What does the agent check before paying?<span class="plus" aria-hidden="true">+</span></button>
-        <div class="faq-a">Its spending policy: per-call cap, session budget, payee allowlist. A call that breaks policy is refused locally, before any transaction exists. In the recorded run, a call over the session budget was refused locally and no transaction was made.</div>
+      <div class="oss-steps">
+        <div class="oss-step"><i></i><div><b>Fork the repo</b><span>Everything lives in one repo: SDK, CLI, specs, evidence.</span></div></div>
+        <div class="oss-step"><i></i><div><b>Run the demo</b><span>Cold start, then the recorded run, end to end.</span></div></div>
+        <div class="oss-step"><i></i><div><b>Verify a settlement</b><span>The CLI re-fetches it from the daemon. No key, no account.</span></div></div>
+        <div class="oss-step"><i></i><div><b>Open a pull request</b><span>Only claim what you saw or measured.</span></div></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
+<!-- FAQ -->
+<section class="faq reveal" id="faq">
+  <h2>Questions</h2>
+  <p class="section-sub">Straight answers, no fine print doing quiet work.</p>
+  <div class="faq-card">
+    <div class="faq-item">
+      <button class="faq-q">What is Sats402? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Sats402 is the SDK and protocol for x402 pay-per-request payments in native sats on Tachi. Agents pay per call for live data and inference. No accounts, no API keys, no custodian.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How does a payment work? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Three requests. The agent asks for a resource. The service answers 402 with a challenge: price in sats, payee key, network, validity window. The agent signs and broadcasts its own tachi_tx for exactly the price. It retries with the settlement proof, the service re-fetches the transaction from the daemon, sees committed funds, and serves the resource with a PAYMENT-RESPONSE receipt.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How much does a call cost? <span class="plus">+</span></button>
+      <div class="faq-a"><p>5 sats for the BTC price feed, the fee estimates, and the Tachi network state. 50 sats for a grounded AI completion. One of each costs 65 sats. Amounts are sat strings, exact match required.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do I verify a settlement? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Run <code>node packages/cli/bin/sats402.mjs verify &lt;txid&gt;</code>. The CLI is read-only and holds no key. It re-fetches the settlement from the daemon and reports committed or not. Every settlement is daemon-returned and re-fetchable by anyone.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What happens if I pay the wrong amount? <span class="plus">+</span></button>
+      <div class="faq-a"><p>The service refuses it. In the recorded run, a signed payment of 49 sats against a 50-sat challenge was rejected with 402 invalid_payment_requirements, and there was no second charge. Exact equality is required.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What does the agent check before paying? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Its own policy, before any transaction exists: per-call cap 50 sats, session budget 500 sats, and a payee allowlist. A call over the budget is refused locally, so no transaction is ever made for it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- START -->
+<section class="start reveal" id="verify">
+  <h2>Choose how to start</h2>
+  <div class="start-grid">
+    <article class="start-card">
+      <h3>Run it yourself</h3>
+      <p>Give your agent the protocol and a brief.</p>
+      <ul>
+        <li>Four live services, priced in sats, each one runnable</li>
+        <li>The CLI verifies any settlement from a checkout</li>
+        <li>The recorded run, replayable in the console</li>
+        <li>Exact amounts, exact equality, no custodian</li>
+      </ul>
+      <a class="btn btn-white btn-block" href="#services">Run a real payment</a>
+    </article>
+    <article class="start-card start-card-red">
+      <h3>Have a settlement verified</h3>
+      <p>The same protocol, with the daemon as the witness.</p>
+      <ul>
+        <li>Paste a receipt txid or an escrow address</li>
+        <li>The CLI re-fetches it from the daemon</li>
+        <li>Every settlement is daemon-returned and re-fetchable</li>
+        <li>No account, no key, no custodian</li>
+      </ul>
+      <a class="btn btn-ink btn-block" href="/verify">Verify a settlement</a>
+    </article>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="footer-inner">
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-card">
     <div class="footer-top">
-      <div class="footer-brand-block">
-        <a class="footer-brand" href="#top" aria-label="Sats402 home">
-          <span class="brand-mark" aria-hidden="true">S</span>
-          <span class="brand-name">Sats402.</span>
-        </a>
-        <p class="footer-tagline">Pay per call. Settle in sats.<span>SDK and protocol for x402 pay-per-request payments in native sats on Tachi.</span></p>
+      <p class="f-lead">Pay per call.<br>Settle in sats.</p>
+      <div class="f-col">
+        <p class="f-h">Explore</p>
+        <a href="/docs">Docs</a>
+        <a href="/requirements">Requirements</a>
+        <a href="/services.json">services.json</a>
+        <a href="/openapi.json">OpenAPI 3.1</a>
       </div>
-      <ul class="footer-links">
-        <li><a href="/docs">Docs</a></li>
-        <li><a href="/requirements">Requirements</a></li>
-        <li><a href="/services">Try it</a></li>
-        <li><a href="/verify">Verify</a></li>
-        <li><a href="https://github.com/Johnenyen/Sats402" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="/services.json" target="_blank" rel="noopener">services.json</a></li>
-        <li><a href="/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1</a></li>
-      </ul>
+      <div class="f-col">
+        <p class="f-h">Follow</p>
+        <div class="f-pills">
+          <a class="f-pill" href="https://github.com/Johnenyen/Sats402" target="_blank" rel="noopener">GitHub</a>
+          <a class="f-pill" href="#top">X</a>
+          <a class="f-pill" href="/docs">Docs</a>
+        </div>
+      </div>
+      <div class="f-col f-ctas">
+        <a class="f-cta" href="#services">Run a real payment <span class="f-arrow f-arrow-red"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"/></svg></span></a>
+        <p class="f-sub">Live on tachi-signet-1 · 20/20 settled</p>
+        <hr>
+        <a class="f-cta" href="#verify">Verify a settlement <span class="f-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"/></svg></span></a>
+        <p class="f-sub">Any receipt, any time</p>
+        <hr>
+        <a class="f-cta" href="/docs">Read the docs <span class="f-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"/></svg></span></a>
+        <p class="f-sub">Protocol, schemes, evidence</p>
+      </div>
     </div>
-    <div class="footer-bottom">
-      <span class="footer-status"><span class="dot" aria-hidden="true"></span>Live on tachi-signet-1<span class="sep" aria-hidden="true">&middot;</span>20/20 settled on-chain</span>
-      <span class="footer-copy">&copy; 2026 Sats402</span>
-    </div>
+    <div class="f-giant" aria-hidden="true">sats402</div>
   </div>
 </footer>
 
-<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search">
+<!-- SEARCH -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search">
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="Search pages, services, questions&hellip;" autocomplete="off" />
+    <input id="searchInput" type="text" placeholder="Search services, receipts, questions…" autocomplete="off">
     <div class="search-results" id="searchResults"></div>
-    <div class="search-foot">&uarr;&darr; to move &middot; Enter to open &middot; Esc to close</div>
   </div>
 </div>
+<!-- SCRIPT -->
+
 <script src="/assets/app.js"></script>
 </body>
 </html>

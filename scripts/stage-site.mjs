@@ -18,6 +18,7 @@ cpSync('apps/site/home.html', 'public/index.html');
 // Assets
 cpSync('apps/site/assets/style.css', 'public/assets/style.css');
 cpSync('apps/site/assets/app.js', 'public/assets/app.js');
+cpSync('apps/site/assets/fonts', 'public/assets/fonts', { recursive: true });
 
 // Metadata and specification files
 const files = [
