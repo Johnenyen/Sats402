@@ -345,7 +345,7 @@ h2 { font-size: clamp(34px, 4.2vw, 52px); font-weight: 500; line-height: 1.04; l
 /* ---------- footer ---------- */
 .footer { margin-top: 80px; background: var(--surface-2); border-top: 1px solid var(--line); transition: background-color .35s; }
 .footer-card { position: relative; overflow: hidden; }
-.footer-top { display: grid; grid-template-columns: 1.6fr .8fr 1.2fr 1.1fr; gap: 40px; padding: clamp(40px, 5vw, 64px) var(--gutter) 0; align-items: start; }
+.footer-top { display: grid; grid-template-columns: 1.6fr .8fr 1.2fr 1.1fr; gap: 40px; padding: clamp(40px, 5vw, 64px) var(--gutter); align-items: start; }
 .f-lead { font-family: "Satoshi", var(--font); font-size: clamp(22px, 2vw, 28px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--fg-strong); max-width: 420px; text-align: left; justify-self: start; }
 .f-col .f-h { font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--fg); margin-bottom: 16px; }
 .f-col > a { display: block; font-size: 14px; color: var(--muted); margin-bottom: 8px; transition: color .2s; }
@@ -361,8 +361,6 @@ h2 { font-size: clamp(34px, 4.2vw, 52px); font-weight: 500; line-height: 1.04; l
 .f-arrow svg { width: 12px; height: 12px; }
 .f-cta:hover .f-arrow { transform: rotate(45deg); }
 .f-sub { margin-top: 4px; font-size: 13px; color: var(--muted); }
-.f-giant { display: block; width: calc(100% - 2 * var(--gutter)); margin: clamp(56px, 8vw, 112px) var(--gutter) -6.5%; font-family: "Satoshi", var(--font); font-weight: 700; font-size: clamp(96px, 17.5vw, 300px); line-height: 0.9; letter-spacing: -0.03em; color: var(--fg-strong); text-align: center; white-space: nowrap; overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, #000 20%, rgba(0,0,0,.55) 55%, transparent 92%); mask-image: linear-gradient(180deg, #000 20%, rgba(0,0,0,.55) 55%, transparent 92%); }
 
 /* ---------- search overlay ---------- */
 .search-overlay { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-start; justify-content: center; padding: 15vh 16px 16px; background: rgba(10,10,10,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
