@@ -110,7 +110,7 @@ img, video { display: block; max-width: 100%; }
 .announce b { color: var(--accent); font-weight: 500; }
 .announce-arrow { width: 16px; height: 16px; flex: none; color: var(--accent); }
 .hero-title { margin-top: 28px; font-size: clamp(40px, 6.2vw, 76px); font-weight: 500; line-height: 1.02; letter-spacing: -0.035em; color: var(--fg-strong); }
-.frameword { position: relative; display: inline-block; color: var(--accent); }
+.frameword { position: relative; display: inline-block; color: var(--accent); text-decoration: none; }
 .frameline { position: absolute; left: 0; right: 0; bottom: -0.1em; height: 0.07em; display: flex; gap: 0.06em; }
 .frameline i, .frameline b { flex: 1; transform-origin: left; transform: scaleX(0); animation: grow .5s var(--ease-out) forwards; }
 .frameline i { background: repeating-linear-gradient(0deg, var(--fg) 0 45%, transparent 45% 100%); background-size: 100% 6px; opacity: .55; }
@@ -119,8 +119,12 @@ img, video { display: block; max-width: 100%; }
 @keyframes grow { to { transform: scaleX(1); } }
 .hero-sub { margin-top: 24px; max-width: 560px; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.55; color: var(--fg-2); }
 .hero-ctas { margin-top: 32px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.hero-steps { margin-top: 24px; display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.hero-steps a { color: var(--fg); text-decoration: none; }
+.hero-steps a:hover { color: var(--accent); }
+.hero-steps a b { color: var(--accent); font-weight: 500; margin-right: 2px; }
 .hero > * { animation: rise .8s var(--ease-out) both; }
-.hero > *:nth-child(2) { animation-delay: .06s; } .hero > *:nth-child(3) { animation-delay: .12s; } .hero > *:nth-child(4) { animation-delay: .18s; }
+.hero > *:nth-child(2) { animation-delay: .06s; } .hero > *:nth-child(3) { animation-delay: .12s; } .hero > *:nth-child(4) { animation-delay: .18s; } .hero > *:nth-child(5) { animation-delay: .24s; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 
 /* ---------- bento ---------- */
@@ -205,7 +209,7 @@ img, video { display: block; max-width: 100%; }
 .tape-marks { display: flex; flex-direction: column; gap: 8px; color: var(--muted); }
 .tape-marks b { display: block; font-family: var(--font); font-size: 14px; font-weight: 500; color: var(--fg); }
 .tape-marks b i { font-style: normal; color: var(--accent); }
-.tape-rows { padding: 0 24px; display: grid; gap: 0; }
+.tape-rows { padding: 0 24px; display: grid; gap: 0; border-top: 2px dashed var(--line-2); }
 .tape-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
 .tape-row .mono { color: var(--muted); }
 .tape-row b { font-weight: 500; }
