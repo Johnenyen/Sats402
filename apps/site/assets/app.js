@@ -115,13 +115,13 @@
       r.setAttribute('x', x); r.setAttribute('y', (140 - h).toFixed(1));
       r.setAttribute('width', 18); r.setAttribute('height', h.toFixed(1));
       r.setAttribute('rx', 3);
-      r.setAttribute('fill', v === 5476 ? '#D2402A' : 'currentColor');
+      r.setAttribute('fill', v === 5476 ? '#FA4B00' : 'currentColor');
       r.setAttribute('opacity', v === 5476 ? '1' : '0.85');
       wave.appendChild(r);
     });
     var lbl = document.createElementNS(NS, 'text');
     lbl.setAttribute('x', 8); lbl.setAttribute('y', 14);
-    lbl.setAttribute('fill', '#D2402A'); lbl.setAttribute('font-size', '11');
+    lbl.setAttribute('fill', '#FA4B00'); lbl.setAttribute('font-size', '11');
     lbl.setAttribute('font-family', 'Geist Mono, monospace');
     lbl.textContent = 'BURST · 20 CALLS · p50 5,476 ms';
     wave.appendChild(lbl);
