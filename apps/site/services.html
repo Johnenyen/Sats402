@@ -58,348 +58,72 @@
 
 <div class="wrap">
 
-  <div class="page-hero">
-    <span class="eyebrow"><span class="dot"></span> Live services</span>
-    <h1>What agents buy<span class="grad"> — and run one, right here.</span></h1>
-    <p class="lede">
-      Four live endpoints in two categories, arranged the way agents shop for them: data feeds first,
-      then the model. Every endpoint speaks x402: call it, pay the challenge,
-      retry. No accounts, no API keys, no subscriptions.
-    </p>
-
-    <!-- Hero CTAs -->
-    <div class="cta" style="margin-top:20px;">
-      <a class="btn btn-primary" href="#run-demo">Run a real payment →</a>
-      <a class="btn btn-ghost" href="/docs">Read the docs</a>
-      <a class="btn btn-ghost" href="/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1 contract ↗</a>
-      <a class="btn btn-ghost" href="/services.json" target="_blank" rel="noopener">services.json ↗</a>
-    </div>
-
-    <div class="features">
-      <span class="feature">Live upstreams</span>
-      <span class="feature">Atomic sat payments</span>
-      <span class="feature">Zero accounts</span>
-      <span class="feature">Every call leaves a receipt</span>
-    </div>
+  <div class="ticker" id="ticker">
+    <span class="live-dot" aria-hidden="true"></span>
+    <span class="ticker-label">BTC</span>
+    <b class="ticker-price" id="tickerPrice">$59,716</b>
+    <span class="ticker-change" id="tickerChange">recorded run</span>
+    <span class="ticker-src" id="tickerSrc">Price from the recorded run. Goes live the moment this page loads.</span>
   </div>
 
-  <!-- Price Summary Grid in Hero -->
-  <div class="price-hero-grid">
-    <div class="price-hero-col">
-      <div class="tex-stripes svc-strip"><span class="svc-price">5 <span>sats / call</span></span></div>
-      <div class="price-hero-body">
-        <span class="mono">Data feeds</span>
-        <p class="price-hero-sub">BTC price, fee estimates, network state</p>
-      </div>
+  <section class="svc-hero">
+    <p class="svc-eyebrow">Services &middot; pay per call</p>
+    <h1 class="svc-title">Buy a call. Pay in sats.<br>Get a receipt.</h1>
+    <p class="svc-sub">Four services. Pick one, pay its price, and the answer comes back with a receipt you can check. No account, no API key, no custodian.</p>
+    <div class="hero-steps">
+      <a href="#services"><b>1</b> Pick a service</a><span aria-hidden="true">&rarr;</span>
+      <a href="#how"><b>2</b> Pay in sats</a><span aria-hidden="true">&rarr;</span>
+      <a href="#run"><b>3</b> Get your receipt</a>
     </div>
-    <div class="price-hero-col">
-      <div class="tex-stripes svc-strip"><span class="svc-price">50 <span>sats / call</span></span></div>
-      <div class="price-hero-body">
-        <span class="mono">AI inference</span>
-        <p class="price-hero-sub">Grounded completion with live upstream daemon fact</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="frame" id="run-demo">
-    <span class="eyebrow"><span class="dot"></span> Live demo</span>
-    <h2>Run a real payment<span class="grad">, right here.</span></h2>
-
-    <!-- Mini 3-Step Flow -->
-    <div class="demo-mini-steps">
-      <div class="demo-mini-step">
-        <b>1. Call (HTTP 402)</b>
-        Service issues challenge with atomic price in sats and payee key.
-      </div>
-      <div class="demo-mini-step">
-        <b>2. Pay (tachi_tx)</b>
-        Agent evaluates spending policy, then self-signs and broadcasts payment.
-      </div>
-      <div class="demo-mini-step">
-        <b>3. Get Data (HTTP 200)</b>
-        Service verifies daemon settlement and serves product with proof receipt.
-      </div>
-    </div>
-    <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px;">
-      Run the agent on your own machine: <code>npm run demo:pay -- inference</code> or <code>npm run cold-start</code>.
-    </p>
-
-    <!-- Trust Signals Above Buttons -->
-    <div class="demo-trust-badges">
-      <div class="demo-trust-badge">
-        <b><span class="trust-icon">✓</span> Real Wallet &amp; Funds</b>
-        Real sats on Tachi signet. Rate-limited (6/hr per client) to protect demo faucet funds. This is a shared demo wallet: if several people test at once you may see a brief "pending in mempool" retry — that is real chain contention, not an error. Or run it yourself from your own wallet: <code>npm run demo:pay</code>.
-      </div>
-      <div class="demo-trust-badge">
-        <b><span class="trust-icon">✓</span> Re-Fetchable Receipts</b>
-        Every settlement commits a <code>tachi_tx</code> verifiable live on <a href="/verify">/verify</a>.
-      </div>
-      <div class="demo-trust-badge">
-        <b><span class="trust-icon">✓</span> Keyless Verification</b>
-        <div style="margin-bottom:2px;">CLI verification (read-only):</div>
-        <div class="cli-chip">
-          <code>node packages/cli/bin/sats402.mjs verify &lt;txid&gt;</code>
-          <button type="button" class="clip-copy-btn" onclick="navigator.clipboard.writeText('node packages/cli/bin/sats402.mjs verify <txid>');this.textContent='copied!';setTimeout(()=>this.textContent='copy',1500)">copy</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2x2 Equal Grid with 50-sat Inference as Primary -->
-    <div class="demo-grid-2x2" id="demo-buttons">
-      <button class="btn btn-primary btn-grid-item" id="try-inference" data-target="inference">
-        <span class="btn-title">Buy a grounded answer</span>
-        <span class="btn-badge-price">50 sats</span>
-      </button>
-      <button class="btn btn-ghost btn-grid-item" id="try-data" data-target="data">
-        <span class="btn-title">Buy market data</span>
-        <span class="btn-badge-price">5 sats</span>
-      </button>
-      <button class="btn btn-ghost btn-grid-item" id="try-fees" data-target="fees">
-        <span class="btn-title">Buy fee estimates</span>
-        <span class="btn-badge-price">5 sats</span>
-      </button>
-      <button class="btn btn-ghost btn-grid-item" id="try-network" data-target="network">
-        <span class="btn-title">Buy network state</span>
-        <span class="btn-badge-price">5 sats</span>
-      </button>
-    </div>
-
-    <p class="section-sub" id="demo-hint" style="margin-top:14px; margin-bottom:0;">
-      One click makes one real settlement (about 5.5s round-trip). Payments run one at a time.
-    </p>
-
-    <!-- Sample Output Previews -->
-    <div class="sample-preview-box">
-      <div class="sample-preview-title">Sample Response Previews (what you get upon payment)</div>
-      <div class="sample-grid">
-        <div class="sample-card">
-          <div class="tex-stripes sample-strip" aria-hidden="true"></div>
-          <div class="sample-card-head">
-            <span class="name">Grounded AI Completion</span>
-            <span class="pill">50 sats</span>
-          </div>
-          <pre>{
-  "question": "What is the recommended fee?",
-  "answer": "Current recommended fee is 1 sat/vB...",
-  "data_purchase": {
-    "amountSats": "5",
-    "tx": "2404dcce82c929..."
-  }
-}</pre>
-        </div>
-        <div class="sample-card">
-          <div class="tex-stripes sample-strip" aria-hidden="true"></div>
-          <div class="sample-card-head">
-            <span class="name">BTC Price Feed</span>
-            <span class="pill">5 sats</span>
-          </div>
-          <pre>{
-  "asset": "bitcoin",
-  "usd": 84736,
-  "usd_24h_change_pct": -1.46,
-  "source": "CoinGecko public API"
-}</pre>
-        </div>
-        <div class="sample-card">
-          <div class="tex-stripes sample-strip" aria-hidden="true"></div>
-          <div class="sample-card-head">
-            <span class="name">Bitcoin Fee Estimates</span>
-            <span class="pill">5 sats</span>
-          </div>
-          <pre>{
-  "unit": "sat/vB",
-  "fastest": 5,
-  "half_hour": 4,
-  "hour": 3,
-  "economy": 2,
-  "minimum": 1
-}</pre>
-        </div>
-        <div class="sample-card">
-          <div class="tex-stripes sample-strip" aria-hidden="true"></div>
-          <div class="sample-card-head">
-            <span class="name">Tachi Network State</span>
-            <span class="pill">5 sats</span>
-          </div>
-          <pre>{
-  "ledger_fee_sat": {
-    "recommended_fee_sat": 1
-  },
-  "epoch_height": "967207",
-  "network": "tachi-signet-1"
-}</pre>
-        </div>
-      </div>
-    </div>
-
-    <div id="demo-out-wrap" style="display:none; margin-top:20px;">
-      <div class="demo-out">
-        <p class="demo-status" id="demo-status" role="status" aria-live="polite"></p>
-        <div id="demo-result"></div>
-      </div>
-    </div>
-  </div>
-  <div class="frame" id="price">
-    <div class="lib-thumb svc-thumb"><span class="lib-chip">5 sats</span><div class="lib-sample"><b>$59,716</b><span>BTC price · USD</span></div></div>
+  </section>
+  <section class="svc-section" id="services">
     <div class="svc-head">
-      <span class="pill">Market data</span>
-      <h2>BTC market price feed</h2>
+      <h2>Four services, one price each</h2>
+      <p class="section-sub">Tap Run it on any card. You see the cost first, then the payment runs, then the receipt.</p>
     </div>
-    <p class="section-sub">
-      The number agents check most: live BTC price in USD with 24-hour change.
-      Upstream is the CoinGecko public API, read at request time.
-    </p>
-    <pre>GET https://sats402.vercel.app/api/services/price
-
-→ 402 PAYMENT-REQUIRED
-  {
-    "x402Version": 2,
-    "accepts": [{
-      "scheme": "exact",
-      "network": "tachi:00000008819873e925422c1ff0f99f7c",
-      "amount": "5",
-      "payTo": "6267b312b2ff30bf…a7702338f"
-    }]
-  }
-
-→ 200 OK (with PAYMENT-RESPONSE)
-  {
-    "asset": "bitcoin",
-    "usd": 84736,
-    "usd_24h_change_pct": -1.46,
-    "source": "CoinGecko public API"
-  }</pre>
-    <div class="cta">
-      <button type="button" class="btn btn-primary run-catalog-btn" data-run-target="data">Run it · 5 sats →</button>
-      <a class="btn btn-ghost" href="/verify">Verify a receipt</a>
+    <div class="svc-grid">
+      <article class="lib-card">
+        <div class="lib-thumb"><span class="lib-chip">5 sats</span><div class="lib-sample"><b id="btcPrice">$59,716</b><span>BTC price &middot; USD &middot; <em class="live-tag" id="btcLiveTag">recorded run</em></span></div></div>
+        <div class="lib-body">
+          <span class="lib-brand">GET /api/services/price</span>
+          <h3>BTC market price feed</h3>
+          <p>Live BTC price in USD with 24h change. Upstream is the CoinGecko public API, read at request time.</p>
+          <div class="lib-tags"><span>CoinGecko</span><span>live</span><span>5 sats</span></div>
+          <button type="button" class="btn btn-white btn-block svc-run run-catalog-btn" id="try-data" data-run-target="data" data-name="BTC market price feed" data-desc="Live BTC price in USD with 24h change." data-endpoint="GET /api/services/price" data-price="5" data-kind="btc">Run it</button>
+        </div>
+      </article>
+      <article class="lib-card">
+        <div class="lib-thumb"><span class="lib-chip">5 sats</span><div class="lib-sample"><b>1 sat/vB</b><span>Next-block fee &middot; recorded run</span></div></div>
+        <div class="lib-body">
+          <span class="lib-brand">GET /api/services/fees</span>
+          <h3>Bitcoin fee estimates</h3>
+          <p>Live next-block fee ladder in sat/vB. Upstream is the mempool.space public API. This is the data an agent needs before it moves money.</p>
+          <div class="lib-tags"><span>mempool.space</span><span>live</span><span>5 sats</span></div>
+          <button type="button" class="btn btn-white btn-block svc-run run-catalog-btn" id="try-fees" data-run-target="fees" data-name="Bitcoin fee estimates" data-desc="Live next-block fee ladder in sat/vB." data-endpoint="GET /api/services/fees" data-price="5" data-kind="fees">Run it</button>
+        </div>
+      </article>
+      <article class="lib-card">
+        <div class="lib-thumb"><span class="lib-chip">5 sats</span><div class="lib-sample"><b>2,044,601</b><span>Epoch height &middot; recorded run</span></div></div>
+        <div class="lib-body">
+          <span class="lib-brand">GET /api/services/network</span>
+          <h3>Tachi network state</h3>
+          <p>Ledger fee, epoch height, network. Upstream is the Tachi daemon, read live with no cache.</p>
+          <div class="lib-tags"><span>Tachi daemon</span><span>no cache</span><span>5 sats</span></div>
+          <button type="button" class="btn btn-white btn-block svc-run run-catalog-btn" id="try-network" data-run-target="network" data-name="Tachi network state" data-desc="Ledger fee, epoch height, network." data-endpoint="GET /api/services/network" data-price="5" data-kind="network">Run it</button>
+        </div>
+      </article>
+      <article class="lib-card">
+        <div class="lib-thumb"><span class="lib-chip">50 sats</span><div class="lib-sample"><b>10 calls</b><span>AI answer, grounded in live data</span></div></div>
+        <div class="lib-body">
+          <span class="lib-brand">POST /api/services/inference</span>
+          <h3>Grounded AI completion</h3>
+          <p>A model answer grounded in live data the service buys itself first.</p>
+          <div class="lib-tags"><span>NVIDIA NIM</span><span>grounded</span><span>50 sats</span></div>
+          <button type="button" class="btn btn-white btn-block svc-run run-catalog-btn" id="try-inference" data-run-target="inference" data-name="Grounded AI completion" data-desc="A model answer grounded in live data the service buys itself first." data-endpoint="POST /api/services/inference" data-price="50" data-kind="inference">Run it</button>
+        </div>
+      </article>
     </div>
-  </div>
-
-  <div class="frame" id="fees">
-    <div class="lib-thumb svc-thumb"><span class="lib-chip">5 sats</span><div class="lib-sample"><b>1 sat/vB</b><span>Next-block fee</span></div></div>
-    <div class="svc-head">
-      <span class="pill">Mempool data</span>
-      <h2>Bitcoin fee estimates</h2>
-    </div>
-    <p class="section-sub">
-      The live next-block fee ladder: fastest, half-hour, hour, economy, minimum.
-      Upstream is the mempool.space public API. This is the data an agent needs
-      before it moves money.
-    </p>
-    <pre>GET https://sats402.vercel.app/api/services/fees
-
-→ 402 PAYMENT-REQUIRED
-  {
-    "x402Version": 2,
-    "accepts": [{
-      "scheme": "exact",
-      "network": "tachi:00000008819873e925422c1ff0f99f7c",
-      "amount": "5"
-    }]
-  }
-
-→ 200 OK (with PAYMENT-RESPONSE)
-  {
-    "unit": "sat/vB",
-    "fastest": 5,
-    "half_hour": 4,
-    "hour": 3,
-    "economy": 2,
-    "minimum": 1,
-    "source": "mempool.space public API"
-  }</pre>
-    <div class="cta">
-      <button type="button" class="btn btn-primary run-catalog-btn" data-run-target="fees">Run it · 5 sats →</button>
-      <a class="btn btn-ghost" href="/verify">Verify a receipt</a>
-    </div>
-  </div>
-
-  <div class="frame" id="network">
-    <div class="lib-thumb svc-thumb"><span class="lib-chip">5 sats</span><div class="lib-sample"><b>2,044,601</b><span>Epoch height</span></div></div>
-    <div class="svc-head">
-      <span class="pill">Network data</span>
-      <h2>Tachi network state</h2>
-    </div>
-    <p class="section-sub">
-      Settlement-layer state for the network the money moves on: ledger fee,
-      epoch height, network. Read live from the Tachi daemon with no cache. An
-      agent settles on Tachi, so this is the fee data that actually applies.
-    </p>
-    <pre>GET https://sats402.vercel.app/api/services/network
-
-→ 402 PAYMENT-REQUIRED
-  {
-    "x402Version": 2,
-    "accepts": [{
-      "scheme": "exact",
-      "network": "tachi:00000008819873e925422c1ff0f99f7c",
-      "amount": "5"
-    }]
-  }
-
-→ 200 OK (with PAYMENT-RESPONSE)
-  {
-    "ledger_fee_sat": {
-      "recommended_fee_sat": 1
-    },
-    "epoch_height": "967207",
-    "network": "tachi-signet-1"
-  }</pre>
-    <div class="cta">
-      <button type="button" class="btn btn-primary run-catalog-btn" data-run-target="network">Run it · 5 sats →</button>
-      <a class="btn btn-ghost" href="/verify">Verify a receipt</a>
-    </div>
-  </div>
-
-  <div class="frame" id="inference">
-    <div class="lib-thumb svc-thumb"><span class="lib-chip">50 sats</span><div class="lib-sample"><b>10 calls</b><span>AI answer, grounded in live data</span></div></div>
-    <div class="svc-head">
-      <span class="pill">Inference</span>
-      <h2>Grounded AI completion</h2>
-    </div>
-    <p class="section-sub">
-      A model call that is grounded in live data it bought itself. This service
-      is an agent with its own key and its own spend policy: it cannot answer
-      until it has paid the network data service for the facts the answer needs.
-      One request, two purchase types.
-    </p>
-    <pre>POST https://sats402.vercel.app/api/services/inference
-{ "question": "What is the recommended fee right now?" }
-
-→ 402 PAYMENT-REQUIRED
-  {
-    "x402Version": 2,
-    "accepts": [{
-      "scheme": "exact",
-      "network": "tachi:00000008819873e925422c1ff0f99f7c",
-      "amount": "50"
-    }]
-  }
-
-→ 200 OK (with PAYMENT-RESPONSE)
-  {
-    "answer": "Current recommended fee is 1 sat/vB (per live daemon data)...",
-    "paid_data": {
-      "ledger_fee_sat": { "recommended_fee_sat": 1 },
-      "epoch_height": "967207"
-    },
-    "data_purchase": {
-      "amountSats": "5",
-      "tx": "2404dcce82c9299ecbacae9919c359c3cf1147979263d8f9045d280e295f4ea5"
-    }
-  }</pre>
-    <div class="cta">
-      <button type="button" class="btn btn-primary run-catalog-btn" data-run-target="inference">Run it · 50 sats →</button>
-      <a class="btn btn-ghost" href="/verify">Verify a receipt</a>
-    </div>
-    <div class="note">
-      Inference runs server-side; the model key never reaches a browser. The
-      answer is only as good as the paid data behind it, and the data purchase
-      is a real settlement you can re-fetch.
-    </div>
-  </div>
-
-
+  </section>
   <div class="frame">
     <h2>Calling any endpoint</h2>
     <p class="section-sub">Identical for all four. Any x402-style client can do this.</p>
@@ -422,8 +146,8 @@
     </div>
   </div>
 
-  <div class="frame">
-    <h2>How the agent works</h2>
+  <div class="frame" id="how">
+    <h2>How a run works</h2>
     <p class="section-sub">
       The interesting part is step 2: the agent decides, on its own, whether it
       is allowed to pay.
@@ -441,6 +165,12 @@
     <p class="section-sub">
       A full run of the example app, published as evidence in
 <code>apps/site/run-evidence.json</code>. The signet run is recorded live below</p>
+    <div class="run-stats">
+      <div><b>20/20</b><span>settled</span></div>
+      <div><b>5,476 ms</b><span>p50 round-trip</span></div>
+      <div><b>171 sats</b><span>buyer spent</span></div>
+      <div><b>65 sats</b><span>one of each</span></div>
+    </div>
     <div class="table-wrap">
     <table class="run-evidence">
       <thead>
@@ -488,31 +218,111 @@
 </footer>
 </div>
 
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" id="modalBox">
+    <div class="modal-step" id="modalConfirm">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <p class="modal-eyebrow">Run a service</p>
+      <h2 id="modalTitle">BTC market price feed</h2>
+      <p class="modal-desc" id="modalDesc">Live BTC price in USD with 24h change.</p>
+      <div class="modal-endpoint"><code id="modalEndpoint">GET /api/services/price</code></div>
+      <div class="modal-cost">
+        <div><span>Service price</span><b id="modalPrice">5 sats</b></div>
+        <div><span>Settlement fee</span><b>1 sat</b></div>
+        <div class="total"><span>You pay</span><b id="modalTotal">6 sats</b></div>
+      </div>
+      <p class="modal-note">One tachi_tx to the payee in the challenge. The service checks the settlement, then serves the answer with a receipt you can verify. Real sats on Tachi signet, rate-limited to 6 payments per hour per client because the demo wallet is shared and finite.</p>
+      <button class="btn btn-ink btn-block" id="modalPay">Pay 6 sats and run it</button>
+      <button class="modal-cancel" id="modalCancel">Not now</button>
+    </div>
+    <div class="modal-step" id="modalLoading" hidden>
+      <div class="modal-spinner" aria-hidden="true"></div>
+      <h2>Settling on Tachi&hellip;</h2>
+      <p class="modal-desc">Your payment is moving. This usually takes a few seconds.</p>
+      <ol class="modal-steps">
+        <li id="stepChallenge">Challenge received &middot; price and payee confirmed</li>
+        <li id="stepPay">Payment sent &middot; tachi_tx broadcast</li>
+        <li id="stepReceipt">Receipt ready &middot; settlement checked</li>
+      </ol>
+      <p class="modal-elapsed">Elapsed <span id="modalElapsed">0.0s</span></p>
+    </div>
+    <div class="modal-step" id="modalSuccess" hidden>
+      <div class="modal-check" aria-hidden="true">&#10003;</div>
+      <h2>Settled</h2>
+      <p class="modal-desc" id="successWhat">BTC market price feed &middot; 5 sats</p>
+      <div class="modal-result">
+        <span>Result</span>
+        <b id="successResult">BTC $59,716 &middot; 24h change included</b>
+      </div>
+      <div class="modal-tx">
+        <span>Settlement</span>
+        <a id="successTx" href="/verify?tx=2404dcce82c9299ecbacae9919c359c3cf1147979263d8f9045d280e295f4ea5" target="_blank" rel="noopener">2404dcce&hellip;f4ea5</a>
+      </div>
+      <div class="modal-meta" id="successMeta"></div>
+      <a class="btn btn-ink btn-block" id="successVerify" href="/verify?tx=2404dcce82c9299ecbacae9919c359c3cf1147979263d8f9045d280e295f4ea5">Verify this receipt</a>
+      <a class="modal-explorer" id="successExplorer" href="https://signet.tachibtcscan.com/tx/2404dcce82c9299ecbacae9919c359c3cf1147979263d8f9045d280e295f4ea5" target="_blank" rel="noopener">View on Tachi Explorer &nearr;</a>
+      <details id="successDetails" style="margin-top:14px"></details>
+      <button class="modal-cancel" id="successAgain">Run another service</button>
+    </div>
+    <div class="modal-step" id="modalError" hidden>
+      <div class="modal-check modal-check-error" aria-hidden="true">!</div>
+      <h2>This attempt did not cost anything</h2>
+      <p class="modal-desc" id="errorMessage">The demo could not complete this payment.</p>
+      <p class="modal-desc" id="errorDetail" style="font-size:13px"></p>
+      <button class="btn btn-ink btn-block" id="errorClose">Close</button>
+      <button class="modal-cancel" id="errorRetry">Try again</button>
+    </div>
+  </div>
+</div>
 <script>
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
 
-  // ---- Demo buttons: one run at a time, honest state, friendly output ----
-  const statusEl = document.getElementById('demo-status');
-  const resultEl = document.getElementById('demo-result');
-  const outWrap = document.getElementById('demo-out-wrap');
-  const buttons = Array.from(document.querySelectorAll('#demo-buttons .btn'));
+  // ---- Run modal: confirm first, then a real settlement, then the receipt ----
   const catalogButtons = Array.from(document.querySelectorAll('.run-catalog-btn'));
   const LABELS = {
     data: 'market data', fees: 'fee estimates',
     network: 'network state', inference: 'a grounded answer',
   };
+  const overlay = document.getElementById('modalOverlay');
+  let currentRun = null;
+  let elapsedTimer = null;
+
+  function showStep(id) {
+    ['modalConfirm', 'modalLoading', 'modalSuccess', 'modalError'].forEach(function (s) {
+      var el = document.getElementById(s); if (el) el.hidden = (s !== id);
+    });
+  }
+  function setStepState(id, cls) { var el = document.getElementById(id); if (el) el.className = cls; }
+
+  function openModal(btn) {
+    const price = parseInt(btn.getAttribute('data-price'), 10);
+    currentRun = {
+      target: btn.getAttribute('data-run-target'),
+      name: btn.getAttribute('data-name'),
+      desc: btn.getAttribute('data-desc'),
+      endpoint: btn.getAttribute('data-endpoint'),
+      price: price,
+      kind: btn.getAttribute('data-kind'),
+    };
+    document.getElementById('modalTitle').textContent = currentRun.name;
+    document.getElementById('modalDesc').textContent = currentRun.desc;
+    document.getElementById('modalEndpoint').textContent = currentRun.endpoint;
+    document.getElementById('modalPrice').textContent = price + ' sats';
+    document.getElementById('modalTotal').textContent = (price + 1) + ' sats';
+    document.getElementById('modalPay').textContent = 'Pay ' + (price + 1) + ' sats and run it';
+    showStep('modalConfirm');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = null; }
+  }
 
   function setButtons(running, activeTarget) {
-    for (const b of buttons) {
-      b.disabled = running;
-      if (running && b.dataset.target === activeTarget) {
-        b.classList.add('btn-loading');
-      } else {
-        b.classList.remove('btn-loading');
-      }
-    }
     for (const b of catalogButtons) {
       b.disabled = running;
       if (running && b.dataset.runTarget === activeTarget) {
@@ -523,11 +333,6 @@
     }
   }
 
-  function setStatus(html) {
-    outWrap.style.display = 'block';
-    statusEl.innerHTML = '<span class="spin" aria-hidden="true"></span>' + html;
-  }
-
   function shortTx(tx) {
     return tx.length > 26 ? tx.slice(0, 14) + '…' + tx.slice(-8) : tx;
   }
@@ -536,40 +341,43 @@
     const receipt = data.payment ?? {};
     const wallet = data.wallet ?? {};
     const served = data.served ?? {};
-    const rows = [];
+    setStepState('stepChallenge', 'done');
+    setStepState('stepPay', 'done');
+    setStepState('stepReceipt', 'done');
+    const name = currentRun ? currentRun.name : 'Service';
+    const price = currentRun ? currentRun.price : (data.price_sats ?? '?');
+    document.getElementById('successWhat').textContent = name + ' · ' + price + ' sats';
+    let resultText = 'Served with receipt';
+    if (served.answer) resultText = String(served.answer).slice(0, 400);
+    else if (served.paid_data) resultText = JSON.stringify(served.paid_data).slice(0, 160);
+    document.getElementById('successResult').textContent = resultText;
     if (receipt.txHash) {
-      rows.push(['Settlement', '<a href="/verify?tx=' + esc(receipt.txHash) + '">' + esc(shortTx(receipt.txHash)) + '</a>']);
+      const txLink = document.getElementById('successTx');
+      txLink.textContent = shortTx(receipt.txHash);
+      txLink.href = '/verify?tx=' + esc(receipt.txHash);
+      document.getElementById('successVerify').href = '/verify?tx=' + esc(receipt.txHash);
+      const explorer = document.getElementById('successExplorer');
+      if (explorer) explorer.href = 'https://signet.tachibtcscan.com/tx/' + esc(receipt.txHash);
     }
-    if (receipt.payer) rows.push(['Paid by', esc(shortTx(receipt.payer))]);
-    if (receipt.network) rows.push(['Network', esc(receipt.network)]);
-    if (receipt.settled) rows.push(['Verified', 'on-chain, committed']);
-    if (data.elapsed_ms !== undefined) rows.push(['Round trip', (data.elapsed_ms / 1000).toFixed(1) + ' s']);
-    if (wallet.agent_spent_this_call_sats !== undefined) rows.push(['Spent this call', esc(wallet.agent_spent_this_call_sats) + ' sats']);
-    if (wallet.agent_balance_sats !== undefined) rows.push(['Demo wallet left', esc(wallet.agent_balance_sats) + ' sats']);
-    if (served.paid_data) rows.push(['Paid data', esc(JSON.stringify(served.paid_data).slice(0, 160))]);
-    if (served.answer) rows.push(['Answer', esc(String(served.answer).slice(0, 400))]);
-
-    let html = '<div class="demo-summary"><h3>Paid and served ✓</h3>';
-    for (const [k, v] of rows) {
-      html += '<div class="row"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
-    }
-    html += '</div>';
-    if (receipt.txHash) {
-      html += '<div class="row" style="font-size:13px;display:flex;gap:10px;flex-wrap:wrap">' +
-              '<a class="btn btn-ghost" style="padding:9px 15px;font-size:13px;border-radius:12px" href="/verify?tx=' + esc(receipt.txHash) + '">Verify settlement &rarr;</a>' +
-              '<a class="btn btn-ghost" style="padding:9px 15px;font-size:13px;border-radius:12px" href="https://signet.tachibtcscan.com/tx/' + esc(receipt.txHash) + '" target="_blank" rel="noopener noreferrer">View on Tachi Explorer &nearr;</a>' +
-              '</div>';
-    }
-    html += '<details><summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--muted)">Full protocol response</summary>'
-         +  '<pre>' + esc(JSON.stringify(data, null, 2)) + '</pre></details>';
-    resultEl.innerHTML = html;
+    const meta = [];
+    if (receipt.settled) meta.push('Committed');
+    if (data.elapsed_ms !== undefined) meta.push('Round trip ' + (data.elapsed_ms / 1000).toFixed(1) + ' s');
+    if (wallet.agent_spent_this_call_sats !== undefined) meta.push('Spent ' + wallet.agent_spent_this_call_sats + ' sats');
+    if (wallet.agent_balance_sats !== undefined) meta.push('Demo wallet left ' + wallet.agent_balance_sats + ' sats');
+    document.getElementById('successMeta').innerHTML = meta.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('');
+    const details = document.getElementById('successDetails');
+    if (details) details.innerHTML = '<summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--muted)">Full protocol response</summary><pre>' + esc(JSON.stringify(data, null, 2)) + '</pre>';
+    showStep('modalSuccess');
   }
 
   function renderError(message, err) {
-    resultEl.innerHTML =
-      '<p class="demo-error"><b>This attempt did not cost anything.</b><br />' + esc(message) +
-      (err ? '<br /><span style="font-size:12px;color:var(--muted)">detail: ' + esc(err) + '</span>' : '') +
-      '</p>';
+    setStepState('stepChallenge', '');
+    setStepState('stepPay', '');
+    setStepState('stepReceipt', '');
+    document.getElementById('errorMessage').innerHTML = message;
+    const detail = document.getElementById('errorDetail');
+    if (detail) detail.textContent = err ? 'detail: ' + err : '';
+    showStep('modalError');
   }
 
   function friendlyError(data, fallback) {
@@ -591,9 +399,17 @@
 
   async function runDemo(target) {
     setButtons(true, target);
-    setStatus('Running a real payment for ' + (LABELS[target] ?? target) + ': challenge → policy → settlement → retry…');
-    resultEl.innerHTML = '';
+    showStep('modalLoading');
+    setStepState('stepChallenge', 'doing');
+    setStepState('stepPay', '');
+    setStepState('stepReceipt', '');
     const t0 = Date.now();
+    const el = document.getElementById('modalElapsed');
+    if (el) el.textContent = '0.0s';
+    elapsedTimer = setInterval(function () {
+      const e = document.getElementById('modalElapsed');
+      if (e) e.textContent = ((Date.now() - t0) / 1000).toFixed(1) + 's';
+    }, 100);
     try {
       const res = await fetch('/api/demo/call', {
         method: 'POST',
@@ -604,45 +420,43 @@
         }),
       });
       const data = await res.json().catch(() => ({}));
+      if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = null; }
       if (res.ok && data.response_status === 200) {
         renderResult(data);
-        statusEl.innerHTML = '<span aria-hidden="true">✅</span> Paid ' + esc(data.price_sats ?? '?') + ' sats in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s';
       } else if (res.status === 429) {
-        statusEl.innerHTML = '<span aria-hidden="true">⏳</span> Rate limited — nothing was charged';
         renderError(friendlyError({}, 'rate limit'), null);
       } else if (res.status === 402) {
-        statusEl.innerHTML = '<span aria-hidden="true">🛡️</span> Refused by spending policy — no transaction was made';
         renderError(
           'The agent\'s own spending policy refused this payment locally (' +
           esc(data.policy_refusal ?? 'policy') + '). No sats moved.',
           data.error
         );
       } else {
-        statusEl.innerHTML = '<span aria-hidden="true">⚠️</span> Payment attempt failed — nothing was charged';
         renderError(friendlyError(data, data.error), data.error);
       }
     } catch (err) {
-      statusEl.innerHTML = '<span aria-hidden="true">⚠️</span> Network error — nothing was charged';
+      if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = null; }
       renderError('The request to the demo agent failed before any payment was made.', err);
     } finally {
       setButtons(false);
     }
   }
 
-  for (const b of buttons) {
-    b.addEventListener('click', () => runDemo(b.dataset.target));
-  }
-
   for (const b of catalogButtons) {
-    b.addEventListener('click', () => {
-      const target = b.dataset.runTarget;
-      const demoSec = document.getElementById('run-demo');
-      if (demoSec) {
-        demoSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      runDemo(target);
-    });
+    b.addEventListener('click', () => openModal(b));
   }
+  document.getElementById('modalPay').addEventListener('click', function () {
+    if (currentRun) runDemo(currentRun.target);
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalCancel').addEventListener('click', closeModal);
+  document.getElementById('successAgain').addEventListener('click', closeModal);
+  document.getElementById('errorClose').addEventListener('click', closeModal);
+  document.getElementById('errorRetry').addEventListener('click', function () {
+    if (currentRun) showStep('modalConfirm');
+  });
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
 
   // Deep link: /services?target=fees highlights the matching service instead of
   // spending the demo wallet without a click.
@@ -652,13 +466,41 @@
     if (target) {
       target.classList.add('btn-ready');
       target.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      const hint = document.getElementById('demo-hint');
-      if (hint) {
-        hint.innerHTML = 'Highlighted button pays for <b>' + LABELS[preset] +
-          '</b>. Click it when you want the real settlement — nothing runs until you do.';
-      }
     }
   }
+
+  // ---- Live BTC price (CoinGecko, free public API) ----
+  let livePrice = null, liveChange = null, lastFetch = null;
+  function fmtUsd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function applyLivePrice(price, change) {
+    livePrice = price; liveChange = change; lastFetch = Date.now();
+    const chg = (change >= 0 ? '+' : '') + change.toFixed(2) + '% · 24h';
+    const tp = document.getElementById('tickerPrice'); if (tp) tp.textContent = fmtUsd(price);
+    const tc = document.getElementById('tickerChange');
+    if (tc) { tc.textContent = chg; tc.className = 'ticker-change ' + (change >= 0 ? 'up' : 'down'); }
+    const ts = document.getElementById('tickerSrc'); if (ts) ts.textContent = 'Live from CoinGecko · updated just now';
+    const bp = document.getElementById('btcPrice'); if (bp) bp.textContent = fmtUsd(price);
+    const tag = document.getElementById('btcLiveTag'); if (tag) { tag.textContent = 'live'; tag.classList.add('live'); }
+  }
+  async function fetchLivePrice() {
+    try {
+      const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true');
+      if (!res.ok) throw new Error('coingecko ' + res.status);
+      const j = await res.json();
+      if (j && j.bitcoin && typeof j.bitcoin.usd === 'number') applyLivePrice(j.bitcoin.usd, j.bitcoin.usd_24h_change || 0);
+    } catch (e) {
+      const ts = document.getElementById('tickerSrc');
+      if (ts && !livePrice) ts.textContent = 'Recorded price · live fetch failed, will retry';
+    }
+  }
+  fetchLivePrice();
+  setInterval(fetchLivePrice, 60000);
+  setInterval(function () {
+    if (!lastFetch) return;
+    const s = Math.round((Date.now() - lastFetch) / 1000);
+    const ts = document.getElementById('tickerSrc');
+    if (ts) ts.textContent = 'Live from CoinGecko · updated ' + (s < 5 ? 'just now' : s + 's ago');
+  }, 10000);
 
   async function liveBadge(el, tx) {
     try {

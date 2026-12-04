@@ -439,4 +439,29 @@
     $$('.reveal').forEach(function (el) { el.classList.add('in'); });
     if (statsEl) $$('dt[data-count]', statsEl).forEach(function (el) { el.textContent = el.getAttribute('data-count'); });
   }
+
+  /* ---------- live BTC price (CoinGecko, free public API) ---------- */
+  /* Home page only: the services page fetches its own price inline. */
+  (function () {
+    var heroPrice = $('#heroLivePrice'), homePrice = $('#homeBtcPrice');
+    if (!heroPrice && !homePrice) return;
+    function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+    function apply(price, change) {
+      var chg = (change >= 0 ? '+' : '') + change.toFixed(2) + '% · 24h';
+      if (heroPrice) heroPrice.textContent = fmt(price);
+      var hc = $('#heroLiveChange'); if (hc) hc.textContent = chg;
+      if (homePrice) homePrice.textContent = fmt(price);
+      var tag = $('#homeBtcLiveTag'); if (tag) { tag.textContent = 'live'; tag.classList.add('live'); }
+    }
+    async function fetchPrice() {
+      try {
+        var res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true');
+        if (!res.ok) throw new Error('coingecko ' + res.status);
+        var j = await res.json();
+        if (j && j.bitcoin && typeof j.bitcoin.usd === 'number') apply(j.bitcoin.usd, j.bitcoin.usd_24h_change || 0);
+      } catch (e) { /* recorded values stay, labelled as recorded */ }
+    }
+    fetchPrice();
+    setInterval(fetchPrice, 60000);
+  })();
 })();
