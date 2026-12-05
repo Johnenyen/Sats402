@@ -337,6 +337,46 @@
     return tx.length > 26 ? tx.slice(0, 14) + '…' + tx.slice(-8) : tx;
   }
 
+  // The paid result, in the service's own words. Data feeds return the
+  // product itself as `served` (api/demo/call.mjs passes it through
+  // unchanged), so each shape gets its own line. Nothing paid for ever
+  // renders as a generic line again.
+  function formatServed(served) {
+    if (!served || typeof served !== 'object') return 'Served with receipt';
+    if (served.answer) return String(served.answer).slice(0, 400);
+    if (served.paid_data) return JSON.stringify(served.paid_data).slice(0, 160);
+    if (served.asset === 'bitcoin') {
+      if (typeof served.usd === 'number') {
+        const chg = typeof served.usd_24h_change_pct === 'number'
+          ? ' · ' + (served.usd_24h_change_pct >= 0 ? '+' : '') + served.usd_24h_change_pct.toFixed(2) + '% in 24h'
+          : '';
+        return 'BTC $' + Math.round(served.usd).toLocaleString('en-US') + chg + ' (CoinGecko)';
+      }
+      return 'BTC price unavailable right now (CoinGecko did not answer)';
+    }
+    if (served.unit === 'sat/vB') {
+      if (typeof served.fastest === 'number') {
+        const parts = ['Next-block fee ' + served.fastest + ' sat/vB'];
+        if (typeof served.half_hour === 'number') parts.push('half-hour ' + served.half_hour);
+        if (typeof served.hour === 'number') parts.push('hour ' + served.hour);
+        if (typeof served.economy === 'number') parts.push('economy ' + served.economy);
+        return parts.join(' · ');
+      }
+      return 'Fee ladder unavailable right now (mempool.space did not answer)';
+    }
+    if ('epoch_height' in served || 'ledger_fee_sat' in served) {
+      const parts = [];
+      if (typeof served.epoch_height === 'number') parts.push('Epoch ' + served.epoch_height.toLocaleString('en-US'));
+      if (typeof served.ledger_fee_sat === 'number') parts.push('ledger fee ' + served.ledger_fee_sat + ' sat');
+      else if (served.ledger_fee_sat != null) parts.push('ledger fee ' + JSON.stringify(served.ledger_fee_sat).slice(0, 40));
+      if (parts.length) return parts.join(' · ');
+      return 'Network state unavailable right now (Tachi daemon did not answer)';
+    }
+    const keys = Object.keys(served).filter(function (k) { return k !== 'source' && k !== 'read_at'; });
+    if (keys.length) return JSON.stringify(served).slice(0, 160);
+    return 'Served with receipt';
+  }
+
   function renderResult(data) {
     const receipt = data.payment ?? {};
     const wallet = data.wallet ?? {};
@@ -347,9 +387,7 @@
     const name = currentRun ? currentRun.name : 'Service';
     const price = currentRun ? currentRun.price : (data.price_sats ?? '?');
     document.getElementById('successWhat').textContent = name + ' · ' + price + ' sats';
-    let resultText = 'Served with receipt';
-    if (served.answer) resultText = String(served.answer).slice(0, 400);
-    else if (served.paid_data) resultText = JSON.stringify(served.paid_data).slice(0, 160);
+    let resultText = formatServed(served);
     document.getElementById('successResult').textContent = resultText;
     if (receipt.txHash) {
       const txLink = document.getElementById('successTx');
