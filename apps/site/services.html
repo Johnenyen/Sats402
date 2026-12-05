@@ -337,6 +337,15 @@
     return tx.length > 26 ? tx.slice(0, 14) + '…' + tx.slice(-8) : tx;
   }
 
+  // The daemon returns the epoch height as a string, not a number
+  // ("2085078"). Accept a numeric string so the epoch is never
+  // dropped for a type mismatch again.
+  function epochNum(v) {
+    if (typeof v === 'number') return v;
+    if (typeof v === 'string' && /^\d+$/.test(v)) return Number(v);
+    return null;
+  }
+
   // The Tachi daemon returns the fee as an object, not a number:
   // {min_fee_sat, avg_fee_sat, recommended_fee_sat, ...}. Read the
   // recommended value out of it instead of dumping raw JSON.
@@ -379,7 +388,8 @@
     }
     if ('epoch_height' in served || 'ledger_fee_sat' in served) {
       const parts = [];
-      if (typeof served.epoch_height === 'number') parts.push('Epoch ' + served.epoch_height.toLocaleString('en-US'));
+      const epoch = epochNum(served.epoch_height);
+      if (epoch != null) parts.push('Epoch ' + epoch.toLocaleString('en-US'));
       const fee = feeSat(served.ledger_fee_sat);
       if (fee != null) parts.push('ledger fee ' + fee + ' sat');
       if (parts.length) return parts.join(' · ');
