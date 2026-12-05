@@ -337,6 +337,19 @@
     return tx.length > 26 ? tx.slice(0, 14) + '…' + tx.slice(-8) : tx;
   }
 
+  // The Tachi daemon returns the fee as an object, not a number:
+  // {min_fee_sat, avg_fee_sat, recommended_fee_sat, ...}. Read the
+  // recommended value out of it instead of dumping raw JSON.
+  function feeSat(v) {
+    if (typeof v === 'number') return v;
+    if (v && typeof v === 'object') {
+      if (typeof v.recommended_fee_sat === 'number') return v.recommended_fee_sat;
+      if (typeof v.min_fee_sat === 'number') return v.min_fee_sat;
+      if (typeof v.avg_fee_sat === 'number') return v.avg_fee_sat;
+    }
+    return null;
+  }
+
   // The paid result, in the service's own words. Data feeds return the
   // product itself as `served` (api/demo/call.mjs passes it through
   // unchanged), so each shape gets its own line. Nothing paid for ever
@@ -367,8 +380,8 @@
     if ('epoch_height' in served || 'ledger_fee_sat' in served) {
       const parts = [];
       if (typeof served.epoch_height === 'number') parts.push('Epoch ' + served.epoch_height.toLocaleString('en-US'));
-      if (typeof served.ledger_fee_sat === 'number') parts.push('ledger fee ' + served.ledger_fee_sat + ' sat');
-      else if (served.ledger_fee_sat != null) parts.push('ledger fee ' + JSON.stringify(served.ledger_fee_sat).slice(0, 40));
+      const fee = feeSat(served.ledger_fee_sat);
+      if (fee != null) parts.push('ledger fee ' + fee + ' sat');
       if (parts.length) return parts.join(' · ');
       return 'Network state unavailable right now (Tachi daemon did not answer)';
     }
